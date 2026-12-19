@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akil & Darshu — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Tamil:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf7ee;
+      --cream-dark: #f2ead9;
+      --ink: #231f20;
+      --red: #c43c2b;
+      --gold: #d99b26;
+      --sage: #587850;
+      --purple: #7b4ca0;
+      --water: #b8dce8;
+      --card-bg: #fffdf8;
+      --shadow: 4px 4px 0px #231f20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      background-image: radial-gradient(rgba(35, 31, 32, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Thoranam Garland Header */
+    .garland-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: -8px;
+    }
+    .garland-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Cover Gatefold */
+    .cover-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 36px 20px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .tamil-title {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle-pill {
+      display: inline-block;
+      background: var(--cream-dark);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+      margin: 8px 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .couple-names span.amp {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .date-line {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.04em;
+    }
+
+    .venue-line {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2px solid var(--ink);
+      background: var(--red);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 24px auto 0;
+    }
+    .cd-box {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--red);
+    }
+    .cd-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* Tri-fold panels grid */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .panels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 6px 12px;
+      background: var(--cream-dark);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 18px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: var(--ink);
+    }
+    .timeline li {
+      position: relative;
+      padding-bottom: 16px;
+      padding-left: 10px;
+    }
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+    }
+    .tl-time {
+      font-weight: 700;
+      color: var(--red);
+      font-size: 0.95rem;
+    }
+    .tl-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Info Box */
+    .info-box {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .info-box h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: var(--red);
+    }
+    .info-box ul {
+      padding-left: 18px;
+    }
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Map Section */
+    .map-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+    }
+    .explore-banner {
+      margin-top: 16px;
+      text-align: center;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--cream-dark);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* RSVP Section */
+    .rsvp-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .form-status {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: #e6f4ea;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-weight: 700;
+    }
+    footer .signoff {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Thoranam Garland -->
+    <div class="garland-wrap" aria-hidden="true">
+      <svg viewBox="0 0 900 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 10 Q225 55 450 10 Q675 55 900 10" stroke="#231f20" stroke-width="2.5"/>
+        <!-- Mango leaves -->
+        <g stroke="#231f20" stroke-width="2" fill="#e9f0df">
+          <path d="M80 23 Q70 46 80 58 Q90 46 80 23Z"/>
+          <path d="M160 32 Q150 54 160 66 Q170 54 160 32Z"/>
+          <path d="M240 31 Q230 53 240 65 Q250 53 240 31Z"/>
+          <path d="M320 24 Q310 46 320 58 Q330 46 320 24Z"/>
+          <path d="M580 24 Q570 46 580 58 Q590 46 580 24Z"/>
+          <path d="M660 31 Q650 53 660 65 Q670 53 660 31Z"/>
+          <path d="M740 32 Q730 54 740 66 Q750 54 740 32Z"/>
+          <path d="M820 23 Q810 46 820 58 Q830 46 820 23Z"/>
+        </g>
+        <!-- Marigold blooms -->
+        <g stroke="#231f20" stroke-width="1.8">
+          <circle cx="120" cy="28" r="7" fill="#d99b26"/>
+          <circle cx="200" cy="33" r="7" fill="#c43c2b"/>
+          <circle cx="280" cy="28" r="7" fill="#d99b26"/>
+          <circle cx="450" cy="14" r="9" fill="#c43c2b"/>
+          <circle cx="620" cy="28" r="7" fill="#d99b26"/>
+          <circle cx="700" cy="33" r="7" fill="#c43c2b"/>
+          <circle cx="780" cy="28" r="7" fill="#d99b26"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Cover / Hero Section -->
+    <section class="cover-card">
+      <div class="tamil-title">திருமண அழைப்பிதழ்</div>
+      <div class="subtitle-pill">Together With Our Families</div>
+      <h1 class="couple-names">Akil <span class="amp">&amp;</span> Darshu</h1>
+      <p style="font-weight:700; font-size:0.95rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;">
+        Invite you to share their wedding day
+      </p>
+      <div class="date-line">WEDNESDAY, 20TH JANUARY 2027 &bull; CEREMONY AT 9:30 AM</div>
+      <div class="venue-line">Kerala Mandap, DakshinaChitra Museum, East Coast Road, Muttukadu, Chennai</div>
+      <div style="font-size:0.88rem; font-weight:600; margin-top:4px; opacity:0.85;">Please arrive by 9:00 AM</div>
+
+      <!-- Countdown -->
+      <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+        <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Secs</div></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="#rsvp" class="btn">RSVP Now</a>
+        <a href="#map" class="btn btn-secondary">View Campus Map</a>
+        <button type="button" class="btn btn-secondary" id="add-cal-btn">Add to Calendar</button>
+      </div>
+    </section>
+
+    <!-- Tri-fold Panels -->
+    <section class="panels-grid">
+      <!-- Panel 1: Order of Events -->
+      <div class="panel">
+        <div class="panel-title">Order of Events</div>
+        <ul class="timeline">
+          <li>
+            <div class="tl-time">8:00 AM onwards</div>
+            <div class="tl-title">Breakfast</div>
+          </li>
+          <li>
+            <div class="tl-time">9:30 AM onwards</div>
+            <div class="tl-title">Wedding Ceremony</div>
+          </li>
+          <li>
+            <div class="tl-time">11:30 AM onwards</div>
+            <div class="tl-title">Kalyana Virundhu</div>
+          </li>
+          <li>
+            <div class="tl-time">12:00 PM onwards</div>
+            <div class="tl-title">Meet &amp; Greet</div>
+          </li>
+          <li>
+            <div class="tl-time">2:00 PM</div>
+            <div class="tl-title">Wrapping Up</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Panel 2: Centerpiece / Kerala Mandap -->
+      <div class="panel" style="text-align:center; justify-content:space-between;">
+        <div class="panel-title">Kerala Mandap</div>
+        <div style="padding:8px 0;">
+          <!-- Simple hand-drawn style Kerala Mandap + Kuthuvilaku -->
+          <svg viewBox="0 0 260 150" width="100%" style="max-width:250px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground -->
+            <line x1="15" y1="132" x2="245" y2="132" stroke="#231f20" stroke-width="2"/>
+            <!-- Roof -->
+            <path d="M40 78 L130 28 L220 78 Z" fill="#f2ead9" stroke="#231f20" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M62 78 L130 42 L198 78" stroke="#231f20" stroke-width="1.5"/>
+            <!-- Pillars & Wall -->
+            <rect x="65" y="78" width="130" height="54" fill="#fffdf8" stroke="#231f20" stroke-width="2"/>
+            <rect x="112" y="92" width="36" height="40" fill="#c43c2b" fill-opacity="0.18" stroke="#231f20" stroke-width="2"/>
+            <line x1="82" y1="78" x2="82" y2="132" stroke="#231f20" stroke-width="2.5"/>
+            <line x1="178" y1="78" x2="178" y2="132" stroke="#231f20" stroke-width="2.5"/>
+            <!-- Kuthuvilaku (Brass Lamp) -->
+            <g transform="translate(38, 88)">
+              <ellipse cx="0" cy="42" rx="9" ry="3" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
+              <rect x="-2" y="16" width="4" height="26" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
+              <ellipse cx="0" cy="14" rx="10" ry="3.5" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
+              <path d="M0 3 Q3 8 0 11 Q-3 8 0 3Z" fill="#e86f2c" stroke="#231f20" stroke-width="1"/>
+            </g>
+            <!-- Kolam dot diamond -->
+            <g transform="translate(130,141)" fill="#231f20">
+              <circle cx="0" cy="0" r="1.5"/>
+              <circle cx="-10" cy="0" r="1.5"/>
+              <circle cx="10" cy="0" r="1.5"/>
+              <circle cx="-5" cy="-4" r="1.5"/>
+              <circle cx="5" cy="-4" r="1.5"/>
+              <circle cx="-5" cy="4" r="1.5"/>
+              <circle cx="5" cy="4" r="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="info-box" style="text-align:left;">
+          <h4>Venue &amp; Directions</h4>
+          <p><strong>Kerala Mandap @ DakshinaChitra Museum</strong><br>Main ECR Road, Muttukadu, Chennai</p>
+        </div>
+      </div>
+
+      <!-- Panel 3: Important Details & Gifts -->
+      <div class="panel">
+        <div class="panel-title">Guest Details</div>
+        <div class="info-box">
+          <h4>Important Details</h4>
+          <ul>
+            <li>Bring this invite for <strong>free museum entry</strong> &amp; itinerary!</li>
+            <li><strong>Theme:</strong> Red &amp; Creme (We'd love to see you in our wedding colors!)</li>
+            <li><strong>Hotel Stay:</strong> Comfort hotels booked — reach out if needed.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Gifts &amp; Blessings</h4>
+          <p>Your presence, blessings &amp; wishes are the only gift we need as we begin our new journey!</p>
+        </div>
+        <div class="info-box">
+          <h4>Contacts</h4>
+          <p>
+            Akil: <a href="tel:+919876543210" style="color:var(--ink);font-weight:700;">+91 98765 43210</a><br>
+            Darshini: <a href="tel:+919876512345" style="color:var(--ink);font-weight:700;">+91 98765 12345</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-card" id="map">
+      <div class="panel-title" style="max-width:340px; margin:0 auto 14px;">Way to the Wedding &bull; DakshinaChitra Map</div>
+      <div style="overflow-x:auto;">
+        <svg viewBox="0 0 760 320" width="100%" style="min-width:560px; display:block; margin:0 auto; background:#f7f2e6; border:2px solid #231f20; border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- Campus Boundary -->
+          <polygon points="30,30 620,30 660,265 40,265" fill="#fffdf8" stroke="#231f20" stroke-width="2.5"/>
+          <!-- East Coast Road -->
+          <rect x="690" y="15" width="44" height="290" fill="#d9d6cf" stroke="#231f20" stroke-width="2"/>
+          <text x="712" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#231f20" transform="rotate(90 712 160)">EAST COAST ROAD (ECR)</text>
+
+          <!-- Sections -->
+          <rect x="48" y="65" width="130" height="175" rx="8" fill="#e6efe2" stroke="#587850" stroke-dasharray="5 3" stroke-width="1.5"/>
+          <text x="113" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#231f20">KERALA SECTION</text>
+
+          <rect x="195" y="45" width="190" height="170" rx="8" fill="#f7ebe4" stroke="#c43c2b" stroke-dasharray="5 3" stroke-width="1.5"/>
+          <text x="290" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#231f20">TAMIL NADU SECTION</text>
+
+          <rect x="400" y="45" width="120" height="130" rx="8" fill="#f3efe5" stroke="#8a7248" stroke-dasharray="5 3" stroke-width="1.5"/>
+          <text x="460" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#231f20">KARNATAKA</text>
+
+          <rect x="530" y="80" width="90" height="125" rx="8" fill="#e6eef2" stroke="#3b6e8c" stroke-dasharray="5 3" stroke-width="1.5"/>
+          <text x="575" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#231f20">ANDHRA</text>
+
+          <!-- Pond -->
+          <ellipse cx="195" cy="185" rx="34" ry="44" fill="#b8dce8" stroke="#231f20" stroke-width="1.5"/>
+
+          <!-- Route to Wedding -->
+          <path d="M405 268 L405 215 L360 175 L250 155 L195 130 L125 142" fill="none" stroke="#c43c2b" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+          <!-- Entrance & Exit -->
+          <rect x="360" y="255" width="95" height="22" rx="6" fill="#231f20"/>
+          <text x="407" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ENTRANCE &amp; EXIT</text>
+
+          <!-- B: Kalyana Mandapam -->
+          <circle cx="122" cy="142" r="14" fill="#7b4ca0" stroke="#231f20" stroke-width="2"/>
+          <text x="122" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">B</text>
+
+          <!-- D: Dining Area -->
+          <circle cx="110" cy="200" r="14" fill="#587850" stroke="#231f20" stroke-width="2"/>
+          <text x="110" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">D</text>
+        </svg>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="dot" style="background:var(--red);"></span> Route to Wedding</div>
+        <div class="legend-item"><span class="dot" style="background:var(--purple);"></span> B: Kalyana Mandapam (Wedding)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--sage);"></span> D: Dining Area (Kalyana Virundhu)</div>
+      </div>
+      <div class="explore-banner">
+        &#10022; FEEL FREE TO EXPLORE THE ENTIRE DAKSHINACHITRA MUSEUM EXHIBITS &amp; ART WORKS! &#10022;
+      </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp-card" id="rsvp">
+      <div class="panel-title">RSVP by January 4th, 2027</div>
+      <form class="form-grid" id="rsvp-form">
+        <div class="form-group">
+          <label for="guest-name">Your Name</label>
+          <input type="text" id="guest-name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label for="guest-count">Number of Guests</label>
+          <select id="guest-count">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guest-attending">Will you be attending?</label>
+          <select id="guest-attending">
+            <option value="Yes">Joyfully Accepting</option>
+            <option value="No">Regretfully Declining</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guest-note">Note / Wishes (Optional)</label>
+          <textarea id="guest-note" rows="3" placeholder="Any wishes for the couple or hotel stay request..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Send RSVP</button>
+        <div class="form-status" id="rsvp-status"></div>
+      </form>
+      <p style="font-size:0.8rem; text-align:center; margin-top:10px; opacity:0.75;">
+        Tip: To collect real responses online, connect this form's submit action to Formspree, Web3Forms, or your Google Form link.
+      </p>
+    </section>
+
+    <footer>
+      <div>SEE YOU THERE!</div>
+      <div class="signoff">With Love, Akil &amp; Darshini</div>
+    </footer>
+  </div>
+
+  <script>
+    // Live Countdown to Jan 20, 2027 9:30 AM IST
+    const targetDate = new Date('2027-01-20T09:30:00+05:30').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div style="grid-column:1/-1;font-weight:700;font-size:1.1rem;color:#c43c2b;">Happy Wedding Day!</div>';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Download .ics Calendar Invite
+    document.getElementById('add-cal-btn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Akil & Darshu Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270120T023000Z',
+        'DTEND:20270120T083000Z',
+        'SUMMARY:Akil & Darshu Wedding',
+        'DESCRIPTION:Wedding Ceremony at 9:30 AM, Breakfast 8:00 AM onwards, Kalyana Virundhu 11:30 AM onwards, Meet & Greet 12:00 PM onwards.',
+        'LOCATION:Kerala Mandap, DakshinaChitra Museum, East Coast Road, Muttukadu, Chennai',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Akil_and_Darshu_Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Local RSVP confirmation
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const attending = document.getElementById('guest-attending').value;
+      const status = document.getElementById('rsvp-status');
+      status.style.display = 'block';
+      status.textContent = attending === 'Yes'
+        ? `Thank you, ${name}! We can't wait to celebrate with you at DakshinaChitra.`
+        : `Thank you for letting us know, ${name}. You will be missed!`;
+    });
+  </script>
+</body>
+</html>
