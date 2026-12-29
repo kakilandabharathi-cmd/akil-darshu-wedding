@@ -6,7 +6,7 @@
   <title>Akil &amp; Darshu — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+Tamil:wght@700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fbf7ee;
@@ -45,6 +45,19 @@
       overflow: hidden;
     }
 
+    /* Hyperlink styling for DakshinaChitra locations */
+    a.map-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(196, 60, 43, 0.55);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
+      transition: color 0.15s ease;
+    }
+    a.map-link:hover {
+      color: var(--red);
+    }
+
     /* ============ 9:16 VERTICAL VIEWPORT STAGE ============ */
     .stage-9-16 {
       position: relative;
@@ -53,7 +66,6 @@
       max-width: calc(100dvh * 9 / 16);
       max-height: 100dvh;
       aspect-ratio: 9 / 16;
-      /* Background Option C: Soft pastel/cream gradient with faint hearts, stars & dots */
       background-color: var(--cream);
       background-image:
         radial-gradient(circle at 15% 15%, rgba(251, 224, 214, 0.55) 0%, transparent 45%),
@@ -65,7 +77,6 @@
       border: 2px solid var(--ink);
     }
 
-    /* Scattered faint hearts, stars, dots background overlay */
     .stage-9-16::after,
     .book-cover::after {
       content: '';
@@ -141,36 +152,45 @@
       pointer-events: none;
     }
 
+    .cover-text-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .cover-tamil {
       font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: clamp(1.75rem, 6vw, 2.25rem);
+      font-size: clamp(1.7rem, 5.8vw, 2.15rem);
       font-weight: 900;
       line-height: 1.25;
       color: var(--ink);
       letter-spacing: -0.01em;
       text-shadow: 0.6px 0 0 var(--ink);
+      margin-bottom: 18px;
     }
 
     .cover-names {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.65rem, 9vw, 3.35rem);
-      font-weight: 700;
-      line-height: 1.0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.85rem, 10.5vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.04;
       color: var(--ink);
-      margin: 4px 0 6px;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
     }
 
     .cover-names span.amp {
       color: var(--red);
       font-style: italic;
+      font-weight: 700;
     }
 
     .cover-invite-line {
       font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.42;
+      line-height: 1.44;
       color: var(--ink);
-      max-width: 290px;
+      max-width: 292px;
       margin: 0 auto;
     }
 
@@ -232,9 +252,36 @@
       box-shadow: 0 3px 0 rgba(35,31,32,0.08);
     }
 
+    /* Home icon button in top-right corner */
+    .home-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.8px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      z-index: 20;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .home-btn:hover {
+      background: var(--cream-dark);
+    }
+    .home-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0.5px 0.5px 0 var(--ink);
+    }
+
     .top-garland {
       width: 100%;
-      height: 22px;
+      height: 20px;
       flex-shrink: 0;
     }
     .top-garland svg {
@@ -246,19 +293,21 @@
     .hero-compact {
       text-align: center;
       line-height: 1.15;
+      padding: 0 26px;
     }
 
     .hero-names {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.55rem, 5.5vw, 2.05rem);
-      font-weight: 700;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 6.2vw, 2.25rem);
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1;
+      line-height: 1.05;
       letter-spacing: 0.01em;
     }
     .hero-names span.amp {
       color: var(--red);
       font-style: italic;
+      font-weight: 700;
     }
 
     .hero-date-bold {
@@ -269,19 +318,20 @@
       margin-top: 2px;
     }
     .hero-loc-bold {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: 0.03em;
     }
 
+    /* Clearer tabular countdown numbers */
     .countdown-compact {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       width: 100%;
       max-width: 310px;
-      margin: 3px auto;
+      margin: 2px auto;
     }
     .cd-pill {
       background: var(--cream);
@@ -289,13 +339,15 @@
       border-radius: 7px;
       padding: 3px 2px;
       text-align: center;
-      line-height: 1;
+      line-height: 1.05;
     }
     .cd-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.08rem;
+      font-weight: 800;
       color: var(--red);
+      letter-spacing: -0.02em;
     }
     .cd-lbl {
       font-size: 0.54rem;
@@ -510,6 +562,11 @@
       justify-content: center;
       gap: 6px;
     }
+    .map-svg-link {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
     .map-legend {
       display: flex;
       flex-wrap: wrap;
@@ -557,11 +614,11 @@
       color: var(--ink);
     }
     .final-signoff {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.15rem;
       font-weight: 700;
       color: var(--red);
-      line-height: 1.05;
+      line-height: 1.1;
     }
     .reopen-link {
       background: none;
@@ -617,18 +674,18 @@
           </g>
         </svg>
 
-        <!-- Bold Tamil Title (no exclamation mark on opening page) -->
-        <div>
+        <!-- Bold Tamil Title + Spaced Two-Line Classic Names + Paragraph -->
+        <div class="cover-text-block">
           <div class="cover-tamil">திருமண அழைப்பிதழ்</div>
-          <h1 class="cover-names">Akil <span class="amp">&amp;</span> Darshu</h1>
+          <h1 class="cover-names">Akil <span class="amp">&amp;</span><br>Darshu</h1>
           <p class="cover-invite-line">
             Together with our families, we invite you to our wedding on
             <strong>Wednesday, 20th January 2027</strong> at
-            <strong>Kerala Mandapam, DakshinaChitra Museum</strong>.
+            <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.
           </p>
         </div>
 
-        <!-- Waving Couple Clipart (Option C: Comic line art styled after map bottom couple) -->
+        <!-- Couple Holding Hands Clipart (Waving outer hands, holding inner hands) -->
         <svg viewBox="0 0 220 175" width="76%" style="max-width:215px;" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Cute floating hearts & sparkles -->
           <path d="M36 42 C36 37 29 36 29 42 C29 47 36 52 36 52 C36 52 43 47 43 42 C43 36 36 37 36 42Z" fill="#e86f60" stroke="#231f20" stroke-width="1.3"/>
@@ -638,15 +695,15 @@
           <circle cx="170" cy="22" r="2" fill="#231f20"/>
 
           <!-- Ground shadow -->
-          <ellipse cx="110" cy="164" rx="76" ry="5" fill="#231f20" fill-opacity="0.08"/>
+          <ellipse cx="110" cy="164" rx="74" ry="5" fill="#231f20" fill-opacity="0.08"/>
 
-          <!-- ===== GROOM (Left, waving left hand, white shirt & gold-bordered veshti) ===== -->
-          <g transform="translate(46, 22)">
+          <!-- ===== GROOM (Left, closer in, waving left hand, holding hands with right) ===== -->
+          <g transform="translate(52, 22)">
             <!-- Hair -->
             <path d="M17 27 C14 14 25 7 39 10 C49 12 52 20 49 30 C45 22 25 22 17 27Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
             <!-- Face -->
             <path d="M19 27 C18 40 24 49 34 49 C44 49 48 40 48 27 C43 22 26 22 19 27Z" fill="#f3c89b" stroke="#231f20" stroke-width="1.8"/>
-            <!-- Ears -->
+            <!-- Ear -->
             <circle cx="17.5" cy="34" r="3" fill="#f3c89b" stroke="#231f20" stroke-width="1.4"/>
             <!-- Eyes & Smile -->
             <circle cx="28" cy="33" r="1.7" fill="#231f20"/>
@@ -657,28 +714,28 @@
             <!-- Neck -->
             <rect x="29" y="48" width="10" height="7" fill="#f3c89b" stroke="#231f20" stroke-width="1.5"/>
             <!-- Shirt (waving left arm) -->
-            <path d="M16 58 L2 40 L9 34 L22 52 L48 52 L56 64 L54 92 L16 92 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- Waving Hand -->
+            <path d="M16 58 L2 40 L9 34 L22 52 L48 52 L54 62 L52 92 L16 92 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Waving Left Hand -->
             <path d="M3 41 C-4 37 -4 30 0 28 C2 27 4 30 5 33 L7 36" fill="#f3c89b" stroke="#231f20" stroke-width="1.5" stroke-linecap="round"/>
             <path d="M3 31 L2 25 M5.5 31 L6.5 24 M8 33 L10 27" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Groom's Right Arm extending inward to hold bride's hand -->
+            <path d="M48 58 L58 84 L53 88 L43 65" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
             <!-- Collar & Pocket -->
             <path d="M27 52 L34 60 L41 52" stroke="#231f20" stroke-width="1.4" fill="none"/>
-            <rect x="37" y="64" width="9" height="9" rx="1" stroke="#231f20" stroke-width="1.2"/>
-            <!-- Right arm resting -->
-            <path d="M51 64 L55 88 L49 90" fill="#f3c89b" stroke="#231f20" stroke-width="1.4"/>
+            <rect x="36" y="64" width="8.5" height="8.5" rx="1" stroke="#231f20" stroke-width="1.2"/>
             <!-- Veshti / Dhoti with gold border -->
-            <path d="M16 90 L54 90 L56 135 L14 135 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8"/>
-            <line x1="15" y1="128" x2="55" y2="128" stroke="#d99b26" stroke-width="4.5"/>
-            <line x1="48" y1="90" x2="49" y2="135" stroke="#d99b26" stroke-width="2.6"/>
-            <line x1="15" y1="126" x2="55" y2="126" stroke="#231f20" stroke-width="1"/>
-            <line x1="15" y1="130.5" x2="55" y2="130.5" stroke="#231f20" stroke-width="1"/>
+            <path d="M16 90 L52 90 L54 135 L14 135 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8"/>
+            <line x1="15" y1="128" x2="53" y2="128" stroke="#d99b26" stroke-width="4.5"/>
+            <line x1="46" y1="90" x2="47" y2="135" stroke="#d99b26" stroke-width="2.6"/>
+            <line x1="15" y1="126" x2="53" y2="126" stroke="#231f20" stroke-width="1"/>
+            <line x1="15" y1="130.5" x2="53" y2="130.5" stroke="#231f20" stroke-width="1"/>
             <!-- Sandals / Feet -->
             <ellipse cx="25" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
-            <ellipse cx="44" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
+            <ellipse cx="43" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
           </g>
 
-          <!-- ===== BRIDE (Right, waving right hand, red gold-bordered saree) ===== -->
-          <g transform="translate(114, 24)">
+          <!-- ===== BRIDE (Right, closer in, waving right hand, holding hands with left) ===== -->
+          <g transform="translate(108, 24)">
             <!-- Hair & Braid -->
             <path d="M12 31 C11 14 23 8 36 10 C47 12 52 22 48 35 C42 22 20 22 12 31Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
             <!-- Jasmine flowers (malli poo) -->
@@ -704,11 +761,14 @@
             <path d="M21 53 Q29.5 62 38 53" stroke="#d99b26" stroke-width="2.4" fill="none"/>
             <circle cx="29.5" cy="59" r="2.4" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
             <!-- Saree Blouse & Waving Right Arm -->
-            <path d="M13 56 L46 56 L62 36 L55 31 L42 48 L10 54 Z" fill="#c43c2b" stroke="#231f20" stroke-width="1.7" stroke-linejoin="round"/>
-            <!-- Waving Hand -->
+            <path d="M13 56 L46 56 L62 36 L55 31 L42 48 L12 56 Z" fill="#c43c2b" stroke="#231f20" stroke-width="1.7" stroke-linejoin="round"/>
+            <!-- Bride's Left Arm extending inward to hold groom's hand -->
+            <path d="M14 58 L2 83 L8 87 L19 64" fill="#c43c2b" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="2" y1="81" x2="8" y2="85" stroke="#d99b26" stroke-width="2.2"/>
+            <!-- Waving Right Hand -->
             <path d="M58 34 C65 30 65 24 61 23 C59 22 57 25 56 28" fill="#f5cca0" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
             <path d="M59 26 L61 20 M56.5 26 L56 19.5 M54 28 L52 22.5" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
-            <!-- Bangles -->
+            <!-- Bangles on right wrist -->
             <line x1="51" y1="36" x2="57" y2="41" stroke="#d99b26" stroke-width="2.2"/>
             <!-- Saree Body & Pallu -->
             <path d="M14 55 L46 55 L52 134 L8 134 Z" fill="#c43c2b" stroke="#231f20" stroke-width="1.8"/>
@@ -723,6 +783,13 @@
             <!-- Feet -->
             <ellipse cx="22" cy="136.5" rx="6" ry="2.8" fill="#8b5a2b" stroke="#231f20" stroke-width="1.3"/>
             <ellipse cx="38" cy="136.5" rx="6" ry="2.8" fill="#8b5a2b" stroke="#231f20" stroke-width="1.3"/>
+          </g>
+
+          <!-- ===== CLASPED HANDS IN CENTER ===== -->
+          <g transform="translate(103, 106)">
+            <ellipse cx="7" cy="4" rx="7" ry="4.8" fill="#f3c89b" stroke="#231f20" stroke-width="1.5"/>
+            <path d="M2 4 Q7 7 12 4" stroke="#231f20" stroke-width="1.1" fill="none"/>
+            <path d="M4 2.2 Q7 4.2 10 2.2" stroke="#231f20" stroke-width="1" fill="none"/>
           </g>
         </svg>
 
@@ -742,6 +809,15 @@
     <div class="app-layout" id="appLayout">
       <!-- TOP 25% SLAB -->
       <header class="top-slab-25">
+        <!-- Small Home Icon in Top Right Corner -->
+        <button class="home-btn" id="homeBtn" type="button" title="Back to Cover" aria-label="Back to Cover">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+            <path d="M9.5 20v-5.5h5V20"/>
+          </svg>
+        </button>
+
         <div class="top-garland" aria-hidden="true">
           <svg viewBox="0 0 420 26" preserveAspectRatio="none" fill="none">
             <path d="M0 4 Q105 22 210 4 Q315 22 420 4" stroke="#231f20" stroke-width="1.8"/>
@@ -756,9 +832,11 @@
         </div>
 
         <div class="hero-compact">
-          <div class="hero-names"><strong>Akil <span class="amp">&amp;</span> Darshu</strong></div>
+          <div class="hero-names">Akil <span class="amp">&amp;</span> Darshu</div>
           <div class="hero-date-bold">WED, 20TH JANUARY 2027 &bull; 9:30 AM</div>
-          <div class="hero-loc-bold">KERALA MANDAPAM, DAKSHINACHITRA MUSEUM</div>
+          <div class="hero-loc-bold">
+            KERALA MANDAPAM, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DAKSHINACHITRA MUSEUM</a>
+          </div>
         </div>
 
         <div class="countdown-compact" id="countdown" aria-label="Countdown to wedding">
@@ -780,7 +858,7 @@
 
       <!-- BOTTOM 75% CONTENT AREA -->
       <div class="content-area-75">
-        <!-- TAB 1: INVITATION WITH RICHER HAND-DRAWN KERALA MANDAPAM -->
+        <!-- TAB 1: INVITATION -->
         <section class="tab-panel active" id="tab-invite">
           <div class="panel-header">
             <span style="color:var(--red);">&#9829;</span>
@@ -789,62 +867,46 @@
           </div>
 
           <div style="text-align:center;">
-            <!-- Detailed hand-drawn Kerala Mandapam with coconut palms, tiled sloped roof, steps, vilakku & kolam -->
             <svg viewBox="0 0 320 156" width="94%" style="max-width:305px; margin:0 auto;" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Ground line -->
               <path d="M10 132 L310 132" stroke="#231f20" stroke-width="1.8"/>
-              <!-- Grass tufts -->
               <path d="M62 132 L58 126 M65 132 L64 125 M68 132 L71 127" stroke="#587850" stroke-width="1.4" stroke-linecap="round"/>
               <path d="M250 132 L246 126 M253 132 L254 125 M256 132 L259 127" stroke="#587850" stroke-width="1.4" stroke-linecap="round"/>
 
-              <!-- Left Coconut Palm -->
               <path d="M40 132 Q34 94 46 58" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
               <path d="M46 58 Q22 44 10 62 M46 58 Q18 54 14 78 M46 58 Q36 30 62 34 M46 58 Q64 46 74 64 M46 58 Q28 38 40 24" stroke="#587850" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M46 58 Q22 44 10 62 M46 58 Q36 30 62 34 M46 58 Q64 46 74 64" stroke="#231f20" stroke-width="0.9" stroke-linecap="round"/>
 
-              <!-- Right Coconut Palm -->
               <path d="M280 132 Q286 94 274 58" stroke="#231f20" stroke-width="3.2" stroke-linecap="round"/>
               <path d="M274 58 Q298 44 310 62 M274 58 Q302 54 306 78 M274 58 Q284 30 258 34 M274 58 Q256 46 246 64 M274 58 Q292 38 280 24" stroke="#587850" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M274 58 Q298 44 310 62 M274 58 Q284 30 258 34 M274 58 Q256 46 246 64" stroke="#231f20" stroke-width="0.9" stroke-linecap="round"/>
 
-              <!-- Upper Sloped Kerala Tiled Roof -->
               <path d="M98 48 L122 24 L198 24 L222 48 Z" fill="#efe2cc" stroke="#231f20" stroke-width="2" stroke-linejoin="round"/>
               <line x1="120" y1="24" x2="200" y2="24" stroke="#231f20" stroke-width="3"/>
-              <!-- Roof finial peaks -->
               <path d="M122 24 L118 16 M198 24 L202 16" stroke="#231f20" stroke-width="2" stroke-linecap="round"/>
-              <!-- Tile ribs -->
               <path d="M116 48 L130 26 M134 48 L142 26 M152 48 L154 26 M168 48 L166 26 M186 48 L178 26 M204 48 L190 26" stroke="#231f20" stroke-width="1"/>
 
-              <!-- Mid Roof Facade Band -->
               <rect x="98" y="48" width="124" height="10" fill="#fffdf8" stroke="#231f20" stroke-width="1.6"/>
               <rect x="120" y="49" width="10" height="8" stroke="#231f20" stroke-width="1"/>
               <rect x="190" y="49" width="10" height="8" stroke="#231f20" stroke-width="1"/>
 
-              <!-- Lower Sloped Main Roof -->
               <path d="M62 84 L98 58 L222 58 L258 84 Z" fill="#e6d4b8" stroke="#231f20" stroke-width="2" stroke-linejoin="round"/>
               <path d="M84 84 L106 60 M108 84 L122 60 M134 84 L142 60 M160 84 L160 60 M186 84 L178 60 M212 84 L198 60 M236 84 L214 60" stroke="#231f20" stroke-width="1"/>
 
-              <!-- Main Hall Walls -->
               <rect x="76" y="84" width="168" height="40" fill="#fffdf8" stroke="#231f20" stroke-width="2"/>
-              <!-- Pillars -->
               <rect x="86" y="84" width="6" height="40" fill="#efe2cc" stroke="#231f20" stroke-width="1.5"/>
               <rect x="114" y="84" width="6" height="40" fill="#efe2cc" stroke="#231f20" stroke-width="1.5"/>
               <rect x="200" y="84" width="6" height="40" fill="#efe2cc" stroke="#231f20" stroke-width="1.5"/>
               <rect x="228" y="84" width="6" height="40" fill="#efe2cc" stroke="#231f20" stroke-width="1.5"/>
-              <!-- Center Entrance Gable & Door -->
               <path d="M132 84 L160 64 L188 84 Z" fill="#f7ebe4" stroke="#231f20" stroke-width="1.8"/>
               <rect x="142" y="84" width="36" height="40" fill="#c43c2b" fill-opacity="0.16" stroke="#231f20" stroke-width="1.8"/>
               <line x1="160" y1="84" x2="160" y2="124" stroke="#231f20" stroke-width="1.4"/>
-              <!-- Side Windows -->
               <rect x="96" y="96" width="12" height="14" fill="#d9c6a5" stroke="#231f20" stroke-width="1.3"/>
               <rect x="212" y="96" width="12" height="14" fill="#d9c6a5" stroke="#231f20" stroke-width="1.3"/>
 
-              <!-- Plinth & Steps -->
               <rect x="72" y="124" width="176" height="8" fill="#efe2cc" stroke="#231f20" stroke-width="1.8"/>
               <rect x="142" y="124" width="36" height="4" fill="#fffdf8" stroke="#231f20" stroke-width="1.3"/>
               <rect x="138" y="128" width="44" height="4" fill="#fffdf8" stroke="#231f20" stroke-width="1.3"/>
 
-              <!-- Foreground Brass Kuthuvilaku -->
               <g transform="translate(114, 96)">
                 <ellipse cx="0" cy="40" rx="10" ry="3.2" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
                 <rect x="-2" y="13" width="4" height="27" fill="#d99b26" stroke="#231f20" stroke-width="1.4"/>
@@ -852,7 +914,6 @@
                 <path d="M0 1 Q3.2 6.5 0 9.5 Q-3.2 6.5 0 1Z" fill="#e86f2c" stroke="#231f20" stroke-width="1"/>
               </g>
 
-              <!-- Foreground Kolam -->
               <g transform="translate(160, 143)" stroke="#231f20" stroke-width="1.2" fill="none">
                 <path d="M-24 0 L0 -8 L24 0 L0 8 Z"/>
                 <circle cx="0" cy="0" r="1.8" fill="#c43c2b"/>
@@ -864,14 +925,14 @@
 
           <div class="info-box" style="text-align:center;">
             <h4>Together With Our Families</h4>
-            <p><strong>Akil &amp; Darshu</strong> joyfully invite you to celebrate our wedding on <strong>Wednesday, 20th January 2027</strong> at <strong>Kerala Mandapam, DakshinaChitra Museum</strong>.</p>
+            <p><strong>Akil &amp; Darshu</strong> joyfully invite you to celebrate our wedding on <strong>Wednesday, 20th January 2027</strong> at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.</p>
           </div>
 
           <div class="info-box">
             <h4>Ceremony Details</h4>
             <p>
               <strong>Ceremony:</strong> 9:30 AM (Please arrive by 9:00 AM)<br>
-              <strong>Venue:</strong> Kerala Mandapam, DakshinaChitra Museum, Main ECR Road, Muttukadu, Chennai
+              <strong>Venue:</strong> Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a>, Main ECR Road, Muttukadu, Chennai
             </p>
           </div>
 
@@ -881,7 +942,7 @@
           </div>
         </section>
 
-        <!-- TAB 2: ORDER OF EVENTS WITH RICHER HAND-DRAWN CLIPARTS -->
+        <!-- TAB 2: ORDER OF EVENTS -->
         <section class="tab-panel" id="tab-schedule">
           <div class="panel-header">
             <span style="color:var(--gold);">&#10022;</span>
@@ -896,7 +957,6 @@
                 <span class="tl-title">Breakfast</span>
               </div>
               <div class="tl-art">
-                <!-- Hand-drawn Idli, Vada & Filter Coffee -->
                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
                   <ellipse cx="22" cy="31" rx="16" ry="9" fill="#fffdf8" stroke="#231f20" stroke-width="1.6"/>
                   <ellipse cx="16" cy="29" rx="6" ry="4" fill="#fbf7ee" stroke="#231f20" stroke-width="1.3"/>
@@ -914,7 +974,6 @@
                 <span class="tl-title">Wedding Ceremony</span>
               </div>
               <div class="tl-art">
-                <!-- Hand-drawn Garland & Vilakku -->
                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
                   <path d="M12 10 Q8 28 19 36 Q30 28 26 10" stroke="#231f20" stroke-width="1.5" fill="none"/>
                   <circle cx="11" cy="19" r="3" fill="#c43c2b" stroke="#231f20" stroke-width="1"/>
@@ -935,7 +994,6 @@
                 <span class="tl-title">Kalyana Virundhu</span>
               </div>
               <div class="tl-art">
-                <!-- Hand-drawn Banana Leaf Feast -->
                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
                   <path d="M5 27 Q16 14 43 18 Q36 34 8 34 Z" fill="#89ad76" stroke="#231f20" stroke-width="1.6"/>
                   <circle cx="18" cy="27" r="5" fill="#fffdf8" stroke="#231f20" stroke-width="1.2"/>
@@ -951,7 +1009,6 @@
                 <span class="tl-title">Meet &amp; Greet</span>
               </div>
               <div class="tl-art">
-                <!-- Hand-drawn Festive Umbrella -->
                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
                   <line x1="24" y1="10" x2="24" y2="39" stroke="#231f20" stroke-width="2" stroke-linecap="round"/>
                   <ellipse cx="24" cy="39" rx="7" ry="2" fill="#e6d4b8" stroke="#231f20" stroke-width="1.2"/>
@@ -967,7 +1024,6 @@
                 <span class="tl-title">Wrapping Up</span>
               </div>
               <div class="tl-art">
-                <!-- Hand-drawn Namaste Hands -->
                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
                   <path d="M24 10 L17 28 L24 35 Z" fill="#f5cca0" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
                   <path d="M24 10 L31 28 L24 35 Z" fill="#f5cca0" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
@@ -981,7 +1037,7 @@
           <div class="tiny-doodle-row">&#10022; &#9829; &#10022;</div>
         </section>
 
-        <!-- TAB 3: DETAILED DAKSHINACHITRA MAP (No Elderly Entrance; D moved ABOVE B) -->
+        <!-- TAB 3: DETAILED DAKSHINACHITRA MAP (Clickable hyperlink) -->
         <section class="tab-panel" id="tab-map">
           <div class="panel-header">
             <span style="color:var(--sage);">&#10022;</span>
@@ -990,71 +1046,66 @@
           </div>
 
           <div class="map-wrap">
-            <svg viewBox="0 0 360 300" width="100%" style="max-height:335px; background:#f7f2e6; border:2px solid #231f20; border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
-              <!-- East Coast Road (Right side) -->
-              <rect x="318" y="8" width="32" height="284" fill="#d8d4cc" stroke="#231f20" stroke-width="1.8"/>
-              <text x="334" y="150" text-anchor="middle" font-size="8.5" font-weight="700" fill="#231f20" transform="rotate(90 334 150)">EAST COAST ROAD (ECR)</text>
+            <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-svg-link" title="Open DakshinaChitra in Google Maps">
+              <svg viewBox="0 0 360 300" width="100%" style="max-height:335px; background:#f7f2e6; border:2px solid #231f20; border-radius:10px; display:block;" xmlns="http://www.w3.org/2000/svg">
+                <rect x="318" y="8" width="32" height="284" fill="#d8d4cc" stroke="#231f20" stroke-width="1.8"/>
+                <text x="334" y="150" text-anchor="middle" font-size="8.5" font-weight="700" fill="#231f20" transform="rotate(90 334 150)">EAST COAST ROAD (ECR)</text>
 
-              <!-- Campus Outer Wall -->
-              <polygon points="14,18 296,18 308,256 20,256" fill="#fffdf8" stroke="#231f20" stroke-width="2.2"/>
+                <polygon points="14,18 296,18 308,256 20,256" fill="#fffdf8" stroke="#231f20" stroke-width="2.2"/>
 
-              <!-- Compass N -->
-              <g transform="translate(28, 36)">
-                <polygon points="0,-10 4,2 0,0 -4,2" fill="#231f20"/>
-                <text x="0" y="12" text-anchor="middle" font-size="8" font-weight="700" fill="#231f20">N</text>
-              </g>
+                <g transform="translate(28, 36)">
+                  <polygon points="0,-10 4,2 0,0 -4,2" fill="#231f20"/>
+                  <text x="0" y="12" text-anchor="middle" font-size="8" font-weight="700" fill="#231f20">N</text>
+                </g>
 
-              <!-- Andhra Pradesh Section (Right) -->
-              <path d="M236 74 L294 74 L298 190 L236 190 Z" fill="#e6eef2" stroke="#3b6e8c" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <rect x="256" y="96" width="24" height="18" fill="#5b9ab5" stroke="#231f20" stroke-width="1.2"/>
-              <rect x="250" y="128" width="28" height="22" fill="#c9a87a" stroke="#231f20" stroke-width="1.2"/>
-              <text x="267" y="182" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">ANDHRA</text>
+                <path d="M236 74 L294 74 L298 190 L236 190 Z" fill="#e6eef2" stroke="#3b6e8c" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <rect x="256" y="96" width="24" height="18" fill="#5b9ab5" stroke="#231f20" stroke-width="1.2"/>
+                <rect x="250" y="128" width="28" height="22" fill="#c9a87a" stroke="#231f20" stroke-width="1.2"/>
+                <text x="267" y="182" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">ANDHRA</text>
 
-              <!-- Karnataka Section (Top Center-Right) -->
-              <path d="M180 28 L256 28 L256 105 L180 105 Z" fill="#f3efe5" stroke="#8a7248" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <rect x="196" y="42" width="26" height="20" fill="#b59469" stroke="#231f20" stroke-width="1.2"/>
-              <rect x="226" y="54" width="20" height="16" fill="#a17b54" stroke="#231f20" stroke-width="1.2"/>
-              <text x="218" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">KARNATAKA</text>
+                <path d="M180 28 L256 28 L256 105 L180 105 Z" fill="#f3efe5" stroke="#8a7248" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <rect x="196" y="42" width="26" height="20" fill="#b59469" stroke="#231f20" stroke-width="1.2"/>
+                <rect x="226" y="54" width="20" height="16" fill="#a17b54" stroke="#231f20" stroke-width="1.2"/>
+                <text x="218" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">KARNATAKA</text>
 
-              <!-- Tamil Nadu Section (Center) -->
-              <path d="M104 34 L178 34 L178 192 L104 192 Z" fill="#f7ebe4" stroke="#c43c2b" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <rect x="116" y="66" width="28" height="24" fill="#c45c44" stroke="#231f20" stroke-width="1.2"/>
-              <rect x="148" y="84" width="22" height="26" fill="#b84a39" stroke="#231f20" stroke-width="1.2"/>
-              <rect x="122" y="106" width="22" height="22" fill="#d1735a" stroke="#231f20" stroke-width="1.2"/>
-              <path d="M138 175 A14 14 0 0 1 166 175" fill="#d6c5ab" stroke="#231f20" stroke-width="1.2"/>
-              <text x="141" y="50" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">TAMIL NADU</text>
+                <path d="M104 34 L178 34 L178 192 L104 192 Z" fill="#f7ebe4" stroke="#c43c2b" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <rect x="116" y="66" width="28" height="24" fill="#c45c44" stroke="#231f20" stroke-width="1.2"/>
+                <rect x="148" y="84" width="22" height="26" fill="#b84a39" stroke="#231f20" stroke-width="1.2"/>
+                <rect x="122" y="106" width="22" height="22" fill="#d1735a" stroke="#231f20" stroke-width="1.2"/>
+                <path d="M138 175 A14 14 0 0 1 166 175" fill="#d6c5ab" stroke="#231f20" stroke-width="1.2"/>
+                <text x="141" y="50" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">TAMIL NADU</text>
 
-              <!-- Pond between Tamil Nadu & Kerala -->
-              <ellipse cx="96" cy="146" rx="18" ry="38" fill="#b8dce8" stroke="#231f20" stroke-width="1.4"/>
-              <ellipse cx="96" cy="108" rx="10" ry="8" fill="#c9e6f0" stroke="#231f20" stroke-width="1.2"/>
+                <ellipse cx="96" cy="146" rx="18" ry="38" fill="#b8dce8" stroke="#231f20" stroke-width="1.4"/>
+                <ellipse cx="96" cy="108" rx="10" ry="8" fill="#c9e6f0" stroke="#231f20" stroke-width="1.2"/>
 
-              <!-- Kerala Section (Left) -->
-              <path d="M26 68 L84 68 L84 242 L26 242 Z" fill="#e6efe2" stroke="#587850" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <rect x="34" y="198" width="26" height="18" fill="#587850" stroke="#231f20" stroke-width="1.2"/>
-              <text x="55" y="232" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">KERALA</text>
+                <path d="M26 68 L84 68 L84 242 L26 242 Z" fill="#e6efe2" stroke="#587850" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <rect x="34" y="198" width="26" height="18" fill="#587850" stroke="#231f20" stroke-width="1.2"/>
+                <text x="55" y="232" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">KERALA</text>
 
-              <!-- Dotted Red Walking Path: Entrance -> TN Walkway -> Bridge -> Kerala Mandapam (B) -->
-              <path d="M188 260 L188 228 L178 196 L156 158 L112 138 L92 128 L66 148" fill="none" stroke="#c43c2b" stroke-width="3.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M188 260 L188 228 L178 196 L156 158 L112 138 L92 128 L66 148" fill="none" stroke="#c43c2b" stroke-width="3.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
 
-              <!-- Main Entrance & Exit -->
-              <rect x="148" y="248" width="80" height="18" rx="5" fill="#231f20"/>
-              <text x="188" y="260" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">ENTRANCE &amp; EXIT</text>
+                <rect x="148" y="248" width="80" height="18" rx="5" fill="#231f20"/>
+                <text x="188" y="260" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">ENTRANCE &amp; EXIT</text>
 
-              <!-- D: Dining Area (Lunch) - Positioned ABOVE Kerala Mandapam (B) -->
-              <circle cx="58" cy="106" r="12" fill="#587850" stroke="#231f20" stroke-width="1.8"/>
-              <text x="58" y="109.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">D</text>
+                <!-- D: Dining Area (Above Kerala Mandapam B) -->
+                <circle cx="58" cy="106" r="12" fill="#587850" stroke="#231f20" stroke-width="1.8"/>
+                <text x="58" y="109.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">D</text>
 
-              <!-- B: Kerala Kalyana Mandapam (Wedding) -->
-              <circle cx="62" cy="152" r="12.5" fill="#7b4ca0" stroke="#231f20" stroke-width="1.8"/>
-              <text x="62" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">B</text>
+                <!-- B: Kerala Kalyana Mandapam (Wedding) -->
+                <circle cx="62" cy="152" r="12.5" fill="#7b4ca0" stroke="#231f20" stroke-width="1.8"/>
+                <text x="62" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">B</text>
 
-              <!-- Trees -->
-              <g fill="#6b9459" stroke="#231f20" stroke-width="0.9">
-                <circle cx="38" cy="52" r="4"/><circle cx="88" cy="48" r="4"/><circle cx="192" cy="130" r="4.5"/>
-                <circle cx="218" cy="158" r="4"/><circle cx="242" cy="212" r="4.5"/><circle cx="114" cy="222" r="4"/>
-                <circle cx="282" cy="224" r="4"/><circle cx="278" cy="46" r="4"/>
-              </g>
-            </svg>
+                <g fill="#6b9459" stroke="#231f20" stroke-width="0.9">
+                  <circle cx="38" cy="52" r="4"/><circle cx="88" cy="48" r="4"/><circle cx="192" cy="130" r="4.5"/>
+                  <circle cx="218" cy="158" r="4"/><circle cx="242" cy="212" r="4.5"/><circle cx="114" cy="222" r="4"/>
+                  <circle cx="282" cy="224" r="4"/><circle cx="278" cy="46" r="4"/>
+                </g>
+
+                <!-- Subtle tap-to-open badge -->
+                <rect x="208" y="268" width="98" height="20" rx="5" fill="#c43c2b" stroke="#231f20" stroke-width="1.2"/>
+                <text x="257" y="281" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">OPEN GOOGLE MAPS &#8599;</text>
+              </svg>
+            </a>
 
             <div class="map-legend">
               <div class="legend-item"><span class="dot" style="background:var(--red);"></span> Route</div>
@@ -1062,12 +1113,12 @@
               <div class="legend-item"><span class="dot" style="background:var(--sage);"></span> D: Dining Area (Above B)</div>
             </div>
             <div class="explore-banner">
-              &#10022; Feel free to explore the entire DakshinaChitra Museum exhibits &amp; art works! &#10022;
+              &#10022; Feel free to explore the entire <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a> exhibits &amp; art works! &#10022;
             </div>
           </div>
         </section>
 
-        <!-- TAB 4: GUEST INFO (Hotel Stay removed) -->
+        <!-- TAB 4: GUEST INFO -->
         <section class="tab-panel" id="tab-details">
           <div class="panel-header">
             <span style="color:var(--red);">&#9829;</span>
@@ -1112,7 +1163,7 @@
           <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px;">
             <div class="info-box" style="width:100%;">
               <h4>Confirm Your Presence</h4>
-              <p>Please let us know if you'll be joining us for breakfast, the wedding ceremony, and Kalyana Virundhu at <strong>Kerala Mandapam, DakshinaChitra</strong>.</p>
+              <p>Please let us know if you'll be joining us for breakfast, the wedding ceremony, and Kalyana Virundhu at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra</a></strong>.</p>
             </div>
 
             <a
@@ -1137,7 +1188,7 @@
           <div class="tiny-doodle-row">&#10022; &#9829; &#10022;</div>
         </section>
 
-        <!-- TAB 6: FINAL INVITATION PAGE (with exclamation mark after Tamil content) -->
+        <!-- TAB 6: FINAL INVITATION PAGE -->
         <section class="tab-panel" id="tab-final">
           <div class="final-card">
             <div class="panel-header">
@@ -1150,7 +1201,7 @@
 
             <div class="info-box" style="text-align:center;">
               <p style="font-size:0.86rem;">
-                We can't wait to welcome you, share laughter, celebrate our traditions, and create lifelong memories together at <strong>Kerala Mandapam, DakshinaChitra Museum</strong> on <strong>Wednesday, 20th January 2027</strong>.
+                We can't wait to welcome you, share laughter, celebrate our traditions, and create lifelong memories together at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong> on <strong>Wednesday, 20th January 2027</strong>.
               </p>
             </div>
 
@@ -1175,6 +1226,9 @@
       bookCover.classList.add('is-open');
     });
     document.getElementById('reopenCoverBtn').addEventListener('click', () => {
+      bookCover.classList.remove('is-open');
+    });
+    document.getElementById('homeBtn').addEventListener('click', () => {
       bookCover.classList.remove('is-open');
     });
 
