@@ -6,7 +6,7 @@
   <title>Akil &amp; Darshu — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Noto+Serif+Tamil:wght@800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fbf7ee;
@@ -45,16 +45,17 @@
       overflow: hidden;
     }
 
-    /* Hyperlink styling for DakshinaChitra locations */
-    a.map-link {
+    /* Hyperlink styling for DakshinaChitra & Calendar links */
+    a.map-link, a.cal-link {
       color: inherit;
       text-decoration: underline;
       text-decoration-color: rgba(196, 60, 43, 0.55);
       text-decoration-thickness: 1.5px;
       text-underline-offset: 2px;
       transition: color 0.15s ease;
+      cursor: pointer;
     }
-    a.map-link:hover {
+    a.map-link:hover, a.cal-link:hover {
       color: var(--red);
     }
 
@@ -158,24 +159,27 @@
       align-items: center;
     }
 
+    /* Vintage Tamil movie poster display lettering (2 lines) */
     .cover-tamil {
-      font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: clamp(1.7rem, 5.8vw, 2.15rem);
+      font-family: 'Noto Serif Tamil', 'Noto Sans Tamil', serif;
+      font-size: clamp(1.85rem, 6.4vw, 2.3rem);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.18;
       color: var(--ink);
-      letter-spacing: -0.01em;
-      text-shadow: 0.6px 0 0 var(--ink);
-      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+      transform: scaleX(0.86);
+      display: inline-block;
+      text-shadow: 1px 1px 0 rgba(35,31,32,0.18), 0.5px 0 0 var(--ink);
+      margin-bottom: 14px;
     }
 
     .cover-names {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.85rem, 10.5vw, 3.65rem);
+      font-size: clamp(2.65rem, 9.8vw, 3.45rem);
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.03;
       color: var(--ink);
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       letter-spacing: -0.01em;
     }
 
@@ -186,11 +190,11 @@
     }
 
     .cover-invite-line {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      line-height: 1.44;
+      line-height: 1.5;
       color: var(--ink);
-      max-width: 292px;
+      max-width: 300px;
       margin: 0 auto;
     }
 
@@ -252,7 +256,6 @@
       box-shadow: 0 3px 0 rgba(35,31,32,0.08);
     }
 
-    /* Home icon button in top-right corner */
     .home-btn {
       position: absolute;
       top: 8px;
@@ -271,30 +274,13 @@
       z-index: 20;
       transition: transform 0.1s ease, background 0.15s ease;
     }
-    .home-btn:hover {
-      background: var(--cream-dark);
-    }
-    .home-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 0.5px 0.5px 0 var(--ink);
-    }
+    .home-btn:hover { background: var(--cream-dark); }
+    .home-btn:active { transform: translate(1px, 1px); box-shadow: 0.5px 0.5px 0 var(--ink); }
 
-    .top-garland {
-      width: 100%;
-      height: 20px;
-      flex-shrink: 0;
-    }
-    .top-garland svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .top-garland { width: 100%; height: 20px; flex-shrink: 0; }
+    .top-garland svg { width: 100%; height: 100%; display: block; }
 
-    .hero-compact {
-      text-align: center;
-      line-height: 1.15;
-      padding: 0 26px;
-    }
+    .hero-compact { text-align: center; line-height: 1.15; padding: 0 26px; }
 
     .hero-names {
       font-family: 'Playfair Display', Georgia, serif;
@@ -304,11 +290,7 @@
       line-height: 1.05;
       letter-spacing: 0.01em;
     }
-    .hero-names span.amp {
-      color: var(--red);
-      font-style: italic;
-      font-weight: 700;
-    }
+    .hero-names span.amp { color: var(--red); font-style: italic; font-weight: 700; }
 
     .hero-date-bold {
       font-size: 0.72rem;
@@ -324,7 +306,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Clearer tabular countdown numbers */
     .countdown-compact {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -357,12 +338,7 @@
       margin-top: 1px;
     }
 
-    .tabs-bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-      width: 100%;
-    }
+    .tabs-bar { display: flex; justify-content: space-between; gap: 4px; width: 100%; }
     .tab-btn {
       flex: 1;
       appearance: none;
@@ -378,11 +354,7 @@
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease;
     }
-    .tab-btn.active {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 1.5px 1.5px 0 var(--ink);
-    }
+    .tab-btn.active { background: var(--red); color: #fff; box-shadow: 1.5px 1.5px 0 var(--ink); }
 
     /* ============ BOTTOM 75% AREA ============ */
     .content-area-75 {
@@ -408,9 +380,7 @@
       position: relative;
       overflow: hidden;
     }
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel.active { display: flex; }
 
     @keyframes pageFade {
       from { opacity: 0; transform: translateY(6px); }
@@ -452,14 +422,9 @@
       color: var(--red);
       margin-bottom: 3px;
     }
-    .info-box ul {
-      padding-left: 16px;
-    }
-    .info-box li {
-      margin-bottom: 3px;
-    }
+    .info-box ul { padding-left: 16px; }
+    .info-box li { margin-bottom: 3px; }
 
-    /* Timeline */
     .timeline {
       list-style: none;
       position: relative;
@@ -503,29 +468,11 @@
       border: 1.8px solid var(--ink);
       border-radius: 50%;
     }
-    .tl-left {
-      display: flex;
-      flex-direction: column;
-    }
-    .tl-time {
-      font-weight: 700;
-      color: var(--red);
-      font-size: 0.76rem;
-    }
-    .tl-title {
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .tl-art {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .tl-left { display: flex; flex-direction: column; }
+    .tl-time { font-weight: 700; color: var(--red); font-size: 0.76rem; }
+    .tl-title { font-weight: 700; font-size: 0.88rem; }
+    .tl-art { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 
-    /* Buttons */
     .btn {
       appearance: none;
       border: 2px solid var(--ink);
@@ -545,48 +492,14 @@
       gap: 6px;
       transition: transform 0.1s ease;
     }
-    .btn:active {
-      transform: translate(1.5px, 1.5px);
-      box-shadow: 0.5px 0.5px 0 var(--ink);
-    }
-    .btn-secondary {
-      background: var(--cream);
-      color: var(--ink);
-    }
+    .btn:active { transform: translate(1.5px, 1.5px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+    .btn-secondary { background: var(--cream); color: var(--ink); }
 
-    /* Map */
-    .map-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-    .map-svg-link {
-      display: block;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      display: inline-block;
-    }
+    .map-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .map-svg-link { display: block; text-decoration: none; cursor: pointer; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 0.68rem; font-weight: 700; }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-block; }
     .explore-banner {
       text-align: center;
       border: 1.8px solid var(--ink);
@@ -597,7 +510,6 @@
       font-size: 0.67rem;
     }
 
-    /* Final Tab */
     .final-card {
       text-align: center;
       display: flex;
@@ -607,12 +519,7 @@
       flex: 1;
       padding: 4px 2px;
     }
-    .final-tamil {
-      font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
+    .final-tamil { font-family: 'Noto Sans Tamil', sans-serif; font-size: 1.38rem; font-weight: 800; color: var(--ink); }
     .final-signoff {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.15rem;
@@ -674,18 +581,18 @@
           </g>
         </svg>
 
-        <!-- Bold Tamil Title + Spaced Two-Line Classic Names + Paragraph -->
+        <!-- Vintage Poster Tamil Title (2 lines) + Classic Names + Broken-Line Invite with Calendar Link -->
         <div class="cover-text-block">
-          <div class="cover-tamil">திருமண அழைப்பிதழ்</div>
+          <div class="cover-tamil">திருமண<br>அழைப்பிதழ்</div>
           <h1 class="cover-names">Akil <span class="amp">&amp;</span><br>Darshu</h1>
           <p class="cover-invite-line">
-            Together with our families, we invite you to our wedding on
-            <strong>Wednesday, 20th January 2027</strong> at
+            Together with our families, we invite you to our wedding on<br>
+            <strong><a href="#" class="cal-link js-cal-download">Wednesday, 20th January 2027</a></strong> at<br>
             <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.
           </p>
         </div>
 
-        <!-- Couple Holding Hands Clipart (Waving outer hands, holding inner hands) -->
+        <!-- Couple Holding Hands Clipart (Fixed Rounded Groom Shoulders) -->
         <svg viewBox="0 0 220 175" width="76%" style="max-width:215px;" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Cute floating hearts & sparkles -->
           <path d="M36 42 C36 37 29 36 29 42 C29 47 36 52 36 52 C36 52 43 47 43 42 C43 36 36 37 36 42Z" fill="#e86f60" stroke="#231f20" stroke-width="1.3"/>
@@ -697,7 +604,7 @@
           <!-- Ground shadow -->
           <ellipse cx="110" cy="164" rx="74" ry="5" fill="#231f20" fill-opacity="0.08"/>
 
-          <!-- ===== GROOM (Left, closer in, waving left hand, holding hands with right) ===== -->
+          <!-- ===== GROOM (Left, fixed rounded shoulders & clean sleeve seams) ===== -->
           <g transform="translate(52, 22)">
             <!-- Hair -->
             <path d="M17 27 C14 14 25 7 39 10 C49 12 52 20 49 30 C45 22 25 22 17 27Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
@@ -712,14 +619,19 @@
             <path d="M37 29 Q40 27 43 29" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M30 40 Q34 44.5 39 40" stroke="#231f20" stroke-width="1.5" stroke-linecap="round" fill="none"/>
             <!-- Neck -->
-            <rect x="29" y="48" width="10" height="7" fill="#f3c89b" stroke="#231f20" stroke-width="1.5"/>
-            <!-- Shirt (waving left arm) -->
-            <path d="M16 58 L2 40 L9 34 L22 52 L48 52 L54 62 L52 92 L16 92 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="29" y="48" width="10" height="6" fill="#f3c89b" stroke="#231f20" stroke-width="1.5"/>
+            <!-- Waving Left Arm (drawn cleanly behind left shoulder curve) -->
+            <path d="M19 56 L4 38 L11 33 L25 53" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
             <!-- Waving Left Hand -->
-            <path d="M3 41 C-4 37 -4 30 0 28 C2 27 4 30 5 33 L7 36" fill="#f3c89b" stroke="#231f20" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M3 31 L2 25 M5.5 31 L6.5 24 M8 33 L10 27" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
-            <!-- Groom's Right Arm extending inward to hold bride's hand -->
-            <path d="M48 58 L58 84 L53 88 L43 65" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M5 39 C-2 35 -2 28 2 26 C4 25 6 28 7 31 L9 34" fill="#f3c89b" stroke="#231f20" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M5 29 L4 23 M7.5 29 L8.5 22 M10 31 L12 25" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Groom's Right Arm extending smoothly from right shoulder to hold bride's hand -->
+            <path d="M46 56 L58 83 L52 87 L43 65" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- Shirt Torso with symmetric, rounded shoulders -->
+            <path d="M16 61 Q16 52 25 52 L43 52 Q52 52 52 61 L52 92 L16 92 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Subtle shoulder seam lines for crisp cartoon clarity -->
+            <path d="M17 59 Q20 62 21 67" stroke="#231f20" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45"/>
+            <path d="M51 59 Q48 62 47 67" stroke="#231f20" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45"/>
             <!-- Collar & Pocket -->
             <path d="M27 52 L34 60 L41 52" stroke="#231f20" stroke-width="1.4" fill="none"/>
             <rect x="36" y="64" width="8.5" height="8.5" rx="1" stroke="#231f20" stroke-width="1.2"/>
@@ -734,7 +646,7 @@
             <ellipse cx="43" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
           </g>
 
-          <!-- ===== BRIDE (Right, closer in, waving right hand, holding hands with left) ===== -->
+          <!-- ===== BRIDE (Right, waving right hand, holding hands with left) ===== -->
           <g transform="translate(108, 24)">
             <!-- Hair & Braid -->
             <path d="M12 31 C11 14 23 8 36 10 C47 12 52 22 48 35 C42 22 20 22 12 31Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
@@ -809,7 +721,6 @@
     <div class="app-layout" id="appLayout">
       <!-- TOP 25% SLAB -->
       <header class="top-slab-25">
-        <!-- Small Home Icon in Top Right Corner -->
         <button class="home-btn" id="homeBtn" type="button" title="Back to Cover" aria-label="Back to Cover">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5L12 3l9 7.5"/>
@@ -925,7 +836,7 @@
 
           <div class="info-box" style="text-align:center;">
             <h4>Together With Our Families</h4>
-            <p><strong>Akil &amp; Darshu</strong> joyfully invite you to celebrate our wedding on <strong>Wednesday, 20th January 2027</strong> at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.</p>
+            <p><strong>Akil &amp; Darshu</strong> joyfully invite you to celebrate our wedding on <strong><a href="#" class="cal-link js-cal-download">Wednesday, 20th January 2027</a></strong> at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.</p>
           </div>
 
           <div class="info-box">
@@ -937,7 +848,7 @@
           </div>
 
           <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn" id="add-cal-btn">Add to Calendar</button>
+            <button type="button" class="btn js-cal-download" id="add-cal-btn">Add to Calendar</button>
             <button type="button" class="btn btn-secondary" onclick="switchTab('rsvp')">RSVP Now</button>
           </div>
         </section>
@@ -1087,11 +998,9 @@
                 <rect x="148" y="248" width="80" height="18" rx="5" fill="#231f20"/>
                 <text x="188" y="260" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">ENTRANCE &amp; EXIT</text>
 
-                <!-- D: Dining Area (Above Kerala Mandapam B) -->
                 <circle cx="58" cy="106" r="12" fill="#587850" stroke="#231f20" stroke-width="1.8"/>
                 <text x="58" y="109.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">D</text>
 
-                <!-- B: Kerala Kalyana Mandapam (Wedding) -->
                 <circle cx="62" cy="152" r="12.5" fill="#7b4ca0" stroke="#231f20" stroke-width="1.8"/>
                 <text x="62" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">B</text>
 
@@ -1101,7 +1010,6 @@
                   <circle cx="282" cy="224" r="4"/><circle cx="278" cy="46" r="4"/>
                 </g>
 
-                <!-- Subtle tap-to-open badge -->
                 <rect x="208" y="268" width="98" height="20" rx="5" fill="#c43c2b" stroke="#231f20" stroke-width="1.2"/>
                 <text x="257" y="281" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">OPEN GOOGLE MAPS &#8599;</text>
               </svg>
@@ -1201,7 +1109,7 @@
 
             <div class="info-box" style="text-align:center;">
               <p style="font-size:0.86rem;">
-                We can't wait to welcome you, share laughter, celebrate our traditions, and create lifelong memories together at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong> on <strong>Wednesday, 20th January 2027</strong>.
+                We can't wait to welcome you, share laughter, celebrate our traditions, and create lifelong memories together at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong> on <strong><a href="#" class="cal-link js-cal-download">Wednesday, 20th January 2027</a></strong>.
               </p>
             </div>
 
@@ -1256,7 +1164,8 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    document.getElementById('add-cal-btn').addEventListener('click', () => {
+    function downloadCalendarInvite(e) {
+      if (e) e.preventDefault();
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -1279,6 +1188,10 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll('.js-cal-download').forEach(el => {
+      el.addEventListener('click', downloadCalendarInvite);
     });
   </script>
 </body>
