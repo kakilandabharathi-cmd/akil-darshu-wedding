@@ -6,7 +6,7 @@
   <title>Akil &amp; Darshu — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Noto+Serif+Tamil:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Noto+Serif+Tamil:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fbf7ee;
@@ -159,10 +159,10 @@
       width: 100%;
     }
 
-    /* Tamil Title reduced by ~10%, pushed slightly up, with more space below */
+    /* Tamil Title reduced by another 10%, pushed higher, with more spacing below */
     .cover-tamil {
       font-family: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
-      font-size: clamp(1.94rem, 6.8vw, 2.48rem);
+      font-size: clamp(1.75rem, 6.1vw, 2.23rem);
       font-weight: 900;
       line-height: 1.24;
       color: var(--ink);
@@ -171,42 +171,39 @@
       text-shadow: 0.8px 0.8px 0 rgba(35,31,32,0.14);
       transform: scaleY(1.18);
       transform-origin: center top;
-      margin-top: -6px;
-      margin-bottom: 48px;
+      margin-top: -16px;
+      margin-bottom: 62px;
     }
 
-    /* Couple Names increased by ~10%, minimally cursive clean font, detailed kolam/lotus side flourishes */
+    /* Couple Names in Fraunces (Bold, Black, +15% size) flanked by minimal hearts & stars */
     .cover-names-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       margin: 0 0 22px;
       width: 100%;
     }
 
     .names-flourish {
-      width: 44px;
-      height: 108px;
+      width: 28px;
+      height: 82px;
       flex-shrink: 0;
     }
 
     .cover-names {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(2.8rem, 10.1vw, 3.6rem);
-      font-weight: 700;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(3.22rem, 11.6vw, 4.14rem);
+      font-weight: 800;
       line-height: 0.96;
-      color: var(--red);
+      color: var(--ink);
       margin: 0;
-      letter-spacing: 0.015em;
-      text-shadow: 1.2px 1.2px 0 rgba(217, 155, 38, 0.25);
+      letter-spacing: -0.02em;
     }
 
     .cover-names span.amp {
-      color: var(--ink);
-      font-style: italic;
-      font-weight: 600;
+      color: var(--red);
+      font-weight: 700;
       font-size: 0.82em;
     }
 
@@ -602,59 +599,25 @@
           </g>
         </svg>
 
-        <!-- Smaller, Slightly Higher Tamil Title + Extra Space + Larger Light-Cursive Names with Kolam/Lotus Side Flourishes -->
+        <!-- Smaller, Higher Tamil Title + Generous Space + Fraunces Bold Black Names with Minimal Hearts & Stars -->
         <div class="cover-text-block">
           <div class="cover-tamil">திருமண<br>அழைப்பிதழ்</div>
 
           <div class="cover-names-wrap">
-            <!-- Left Kolam Lotus & Paisley Vine Flourish -->
-            <svg class="names-flourish" viewBox="0 0 46 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Upper Gold Star -->
-              <path d="M24 4 L25.8 9.2 L31 11 L25.8 12.8 L24 18 L22.2 12.8 L17 11 L22.2 9.2 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-              <circle cx="11" cy="16" r="1.6" fill="#c43c2b"/>
-              <!-- Main Curling Ink Vine -->
-              <path d="M36 22 C18 22 10 35 16 48 C19 54 22 56 14 56 C22 56 19 58 16 64 C10 77 18 90 36 90" stroke="#231f20" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Delicate Inner Paisley Loop -->
-              <path d="M34 29 C24 30 20 39 25 46 C27 49 32 48 31 44" stroke="#d99b26" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M34 83 C24 82 20 73 25 66 C27 63 32 64 31 68" stroke="#d99b26" stroke-width="1.2" stroke-linecap="round"/>
-              <!-- Center Kolam Lotus Bud -->
-              <g transform="translate(26, 56)">
-                <path d="M0 -8 C4 -3 4 3 0 8 C-4 3 -4 -3 0 -8 Z" fill="#c43c2b" stroke="#231f20" stroke-width="0.95"/>
-                <path d="M-2 -2 C-8 -5 -12 -1 -9 4 C-6 7 -3 5 -1 2" fill="#f7ebe4" stroke="#231f20" stroke-width="0.9"/>
-                <path d="M2 -2 C8 -5 12 -1 9 4 C6 7 3 5 1 2" fill="#f7ebe4" stroke="#231f20" stroke-width="0.9"/>
-                <circle cx="0" cy="0" r="1.6" fill="#d99b26"/>
-              </g>
-              <!-- Kolam Dots -->
-              <circle cx="8" cy="40" r="1.6" fill="#d99b26" stroke="#231f20" stroke-width="0.8"/>
-              <circle cx="8" cy="72" r="1.6" fill="#d99b26" stroke="#231f20" stroke-width="0.8"/>
-              <circle cx="38" cy="22" r="1.8" fill="#c43c2b"/>
-              <circle cx="38" cy="90" r="1.8" fill="#c43c2b"/>
-              <!-- Lower Gold Star -->
-              <path d="M24 94 L25.6 98.4 L30 100 L25.6 101.6 L24 106 L22.4 101.6 L18 100 L22.4 98.4 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-              <circle cx="11" cy="96" r="1.6" fill="#c43c2b"/>
+            <!-- Left Minimal Hearts & Stars -->
+            <svg class="names-flourish" viewBox="0 0 28 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M16 6 L18 11.5 L23.5 13.5 L18 15.5 L16 21 L14 15.5 L8.5 13.5 L14 11.5 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
+              <path d="M11 36 C11 32 5 31 5 36 C5 40 11 45 11 45 C11 45 17 40 17 36 C17 31 11 32 11 36 Z" fill="#c43c2b" stroke="#231f20" stroke-width="0.9"/>
+              <path d="M16 61 L17.8 65.8 L22.5 67.5 L17.8 69.2 L16 74 L14.2 69.2 L9.5 67.5 L14.2 65.8 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
             </svg>
 
             <h1 class="cover-names">Akil <span class="amp">&amp;</span><br>Darshu</h1>
 
-            <!-- Right Mirrored Kolam Lotus & Paisley Vine Flourish -->
-            <svg class="names-flourish" viewBox="0 0 46 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform: scaleX(-1);">
-              <path d="M24 4 L25.8 9.2 L31 11 L25.8 12.8 L24 18 L22.2 12.8 L17 11 L22.2 9.2 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-              <circle cx="11" cy="16" r="1.6" fill="#c43c2b"/>
-              <path d="M36 22 C18 22 10 35 16 48 C19 54 22 56 14 56 C22 56 19 58 16 64 C10 77 18 90 36 90" stroke="#231f20" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M34 29 C24 30 20 39 25 46 C27 49 32 48 31 44" stroke="#d99b26" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M34 83 C24 82 20 73 25 66 C27 63 32 64 31 68" stroke="#d99b26" stroke-width="1.2" stroke-linecap="round"/>
-              <g transform="translate(26, 56)">
-                <path d="M0 -8 C4 -3 4 3 0 8 C-4 3 -4 -3 0 -8 Z" fill="#c43c2b" stroke="#231f20" stroke-width="0.95"/>
-                <path d="M-2 -2 C-8 -5 -12 -1 -9 4 C-6 7 -3 5 -1 2" fill="#f7ebe4" stroke="#231f20" stroke-width="0.9"/>
-                <path d="M2 -2 C8 -5 12 -1 9 4 C6 7 3 5 1 2" fill="#f7ebe4" stroke="#231f20" stroke-width="0.9"/>
-                <circle cx="0" cy="0" r="1.6" fill="#d99b26"/>
-              </g>
-              <circle cx="8" cy="40" r="1.6" fill="#d99b26" stroke="#231f20" stroke-width="0.8"/>
-              <circle cx="8" cy="72" r="1.6" fill="#d99b26" stroke="#231f20" stroke-width="0.8"/>
-              <circle cx="38" cy="22" r="1.8" fill="#c43c2b"/>
-              <circle cx="38" cy="90" r="1.8" fill="#c43c2b"/>
-              <path d="M24 94 L25.6 98.4 L30 100 L25.6 101.6 L24 106 L22.4 101.6 L18 100 L22.4 98.4 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-              <circle cx="11" cy="96" r="1.6" fill="#c43c2b"/>
+            <!-- Right Minimal Hearts & Stars -->
+            <svg class="names-flourish" viewBox="0 0 28 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform: scaleX(-1);">
+              <path d="M16 6 L18 11.5 L23.5 13.5 L18 15.5 L16 21 L14 15.5 L8.5 13.5 L14 11.5 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
+              <path d="M11 36 C11 32 5 31 5 36 C5 40 11 45 11 45 C11 45 17 40 17 36 C17 31 11 32 11 36 Z" fill="#c43c2b" stroke="#231f20" stroke-width="0.9"/>
+              <path d="M16 61 L17.8 65.8 L22.5 67.5 L17.8 69.2 L16 74 L14.2 69.2 L9.5 67.5 L14.2 65.8 Z" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
             </svg>
           </div>
 
