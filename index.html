@@ -6,7 +6,7 @@
   <title>Akil &amp; Darshu — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Noto+Serif+Tamil:wght@800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Tamil:wght@700;800;900&family=Noto+Serif+Tamil:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fbf7ee;
@@ -84,7 +84,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24 C22 20, 16 19, 16 24 C16 28, 22 32, 22 32 C22 32, 28 28, 28 24 C28 19, 22 20, 22 24 Z' fill='%23c43c2b' fill-opacity='0.08' stroke='%23c43c2b' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Cpath d='M92 22 L94 27 L99 29 L94 31 L92 36 L90 31 L85 29 L90 27 Z' fill='%23d99b26' fill-opacity='0.13'/%3E%3Ccircle cx='58' cy='18' r='2' fill='%23d99b26' fill-opacity='0.18'/%3E%3Ccircle cx='18' cy='76' r='1.8' fill='%23c43c2b' fill-opacity='0.14'/%3E%3Cpath d='M62 72 C62 69, 57 68, 57 72 C57 75, 62 78, 62 78 C62 78, 67 75, 67 72 C67 68, 62 69, 62 72 Z' fill='%23d99b26' fill-opacity='0.08' stroke='%23d99b26' stroke-opacity='0.18' stroke-width='0.9'/%3E%3Cpath d='M98 92 L99.5 96 L103.5 97.5 L99.5 99 L98 103 L96.5 99 L92.5 97.5 L96.5 96 Z' fill='%23c43c2b' fill-opacity='0.1'/%3E%3Ccircle cx='38' cy='102' r='1.6' fill='%23231f20' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24 C22 20, 16 19, 16 24 C16 28, 22 32, 22 32 C22 32, 28 28, 28 24 C28 19, 22 20, 22 24 Z' fill='%23c43c2b' fill-opacity='0.08' stroke='%23c43c2b' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Cpath d='M92 22 L94 27 L99 29 L94 31 L92 36 L90 31 L85 29 L90 27 Z' fill='%23d99b26' fill-opacity='0.13'/%3E%3Ccircle cx='58' cy='18' r='2' fill='%23d99b26' fill-opacity='0.18'/%3E%3Ccircle cx='18' cy='76' r='1.8' fill='%23c43c2b' fill-opacity='0.14'/%3E%3Cpath d='M62 72 C62 69, 57 68, 57 72 C57 75, 62 78, 62 78 C62 78, 67 75, 67 72 C67 68, 62 69, 62 72 Z' fill='%23d99b26' fill-opacity='0.08' stroke='%23d99b26' fill-opacity='0.08' stroke-opacity='0.18' stroke-width='0.9'/%3E%3Cpath d='M98 92 L99.5 96 L103.5 97.5 L99.5 99 L98 103 L96.5 99 L92.5 97.5 L96.5 96 Z' fill='%23c43c2b' fill-opacity='0.1'/%3E%3Ccircle cx='38' cy='102' r='1.6' fill='%23231f20' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 110px 110px;
       z-index: 0;
     }
@@ -159,32 +159,38 @@
       align-items: center;
     }
 
-    /* Vintage Tamil movie poster display lettering (2 lines) */
+    /* Predominant Tamil Title matching Bride & Groom Serif Font Family */
     .cover-tamil {
-      font-family: 'Noto Serif Tamil', 'Noto Sans Tamil', serif;
-      font-size: clamp(1.85rem, 6.4vw, 2.3rem);
-      font-weight: 900;
-      line-height: 1.18;
+      font-family: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+      font-size: clamp(2.15rem, 7.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.24;
       color: var(--ink);
-      letter-spacing: 0.01em;
-      transform: scaleX(0.86);
-      display: inline-block;
-      text-shadow: 1px 1px 0 rgba(35,31,32,0.18), 0.5px 0 0 var(--ink);
+      letter-spacing: -0.01em;
+      text-shadow: 0.6px 0.6px 0 rgba(35,31,32,0.12);
       margin-bottom: 14px;
     }
 
+    /* Stylized highlighted Bride & Groom Names */
     .cover-names {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.65rem, 9.8vw, 3.45rem);
+      font-size: clamp(2.55rem, 9.2vw, 3.25rem);
       font-weight: 800;
-      line-height: 1.03;
-      color: var(--ink);
-      margin: 0 0 14px;
-      letter-spacing: -0.01em;
+      line-height: 1.05;
+      color: var(--red);
+      background: linear-gradient(180deg, rgba(255,249,235,0.92) 0%, rgba(251,238,230,0.92) 100%);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 6px 22px 9px;
+      margin: 0 0 22px;
+      letter-spacing: 0.01em;
+      text-shadow: 1.5px 1.5px 0 rgba(217, 155, 38, 0.25);
+      box-shadow: 0 3px 10px rgba(35,31,32,0.06);
     }
 
     .cover-names span.amp {
-      color: var(--red);
+      color: var(--ink);
       font-style: italic;
       font-weight: 700;
     }
@@ -192,10 +198,15 @@
     .cover-invite-line {
       font-size: 0.8rem;
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink);
       max-width: 300px;
       margin: 0 auto;
+    }
+
+    .cover-invite-line .invite-lead {
+      display: block;
+      margin-bottom: 10px;
     }
 
     .cover-invite-line strong {
@@ -393,7 +404,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
     .section-pill {
       display: inline-block;
@@ -411,19 +422,19 @@
       background: var(--cream);
       border: 1.8px solid var(--ink);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       font-size: 0.8rem;
-      line-height: 1.44;
+      line-height: 1.46;
     }
     .info-box h4 {
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--red);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .info-box ul { padding-left: 16px; }
-    .info-box li { margin-bottom: 3px; }
+    .info-box li { margin-bottom: 4px; }
 
     .timeline {
       list-style: none;
@@ -519,24 +530,13 @@
       flex: 1;
       padding: 4px 2px;
     }
-    .final-tamil { font-family: 'Noto Sans Tamil', sans-serif; font-size: 1.38rem; font-weight: 800; color: var(--ink); }
+    .final-tamil { font-family: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif; font-size: 1.48rem; font-weight: 800; color: var(--ink); }
     .final-signoff {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2.15rem;
       font-weight: 700;
       color: var(--red);
       line-height: 1.1;
-    }
-    .reopen-link {
-      background: none;
-      border: 1.5px dashed var(--ink);
-      border-radius: 8px;
-      padding: 6px 12px;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .tiny-doodle-row {
@@ -581,110 +581,82 @@
           </g>
         </svg>
 
-        <!-- Vintage Poster Tamil Title (2 lines) + Classic Names + Broken-Line Invite with Calendar Link -->
+        <!-- Predominant Matching Tamil Title + Stylized Highlighted Names + Spaced Invite -->
         <div class="cover-text-block">
           <div class="cover-tamil">திருமண<br>அழைப்பிதழ்</div>
           <h1 class="cover-names">Akil <span class="amp">&amp;</span><br>Darshu</h1>
           <p class="cover-invite-line">
-            Together with our families, we invite you to our wedding on<br>
+            <span class="invite-lead">Together with our families,<br>we invite you to our wedding on</span>
             <strong><a href="#" class="cal-link js-cal-download">Wednesday, 20th January 2027</a></strong> at<br>
             <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra Museum</a></strong>.
           </p>
         </div>
 
-        <!-- Couple Holding Hands Clipart (Fixed Rounded Groom Shoulders) -->
+        <!-- Couple Holding Hands Clipart -->
         <svg viewBox="0 0 220 175" width="76%" style="max-width:215px;" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cute floating hearts & sparkles -->
           <path d="M36 42 C36 37 29 36 29 42 C29 47 36 52 36 52 C36 52 43 47 43 42 C43 36 36 37 36 42Z" fill="#e86f60" stroke="#231f20" stroke-width="1.3"/>
           <path d="M186 38 C186 34 180 33 180 38 C180 42 186 46 186 46 C186 46 192 42 192 38 C192 33 186 34 186 38Z" fill="#d99b26" stroke="#231f20" stroke-width="1.2"/>
           <path d="M110 18 L112 24 L118 26 L112 28 L110 34 L108 28 L102 26 L108 24 Z" fill="#d99b26" stroke="#231f20" stroke-width="1"/>
           <circle cx="52" cy="24" r="2.2" fill="#c43c2b"/>
           <circle cx="170" cy="22" r="2" fill="#231f20"/>
 
-          <!-- Ground shadow -->
           <ellipse cx="110" cy="164" rx="74" ry="5" fill="#231f20" fill-opacity="0.08"/>
 
-          <!-- ===== GROOM (Left, fixed rounded shoulders & clean sleeve seams) ===== -->
+          <!-- ===== GROOM ===== -->
           <g transform="translate(52, 22)">
-            <!-- Hair -->
             <path d="M17 27 C14 14 25 7 39 10 C49 12 52 20 49 30 C45 22 25 22 17 27Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
-            <!-- Face -->
             <path d="M19 27 C18 40 24 49 34 49 C44 49 48 40 48 27 C43 22 26 22 19 27Z" fill="#f3c89b" stroke="#231f20" stroke-width="1.8"/>
-            <!-- Ear -->
             <circle cx="17.5" cy="34" r="3" fill="#f3c89b" stroke="#231f20" stroke-width="1.4"/>
-            <!-- Eyes & Smile -->
             <circle cx="28" cy="33" r="1.7" fill="#231f20"/>
             <circle cx="40" cy="33" r="1.7" fill="#231f20"/>
             <path d="M25 29 Q28 27 31 29" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M37 29 Q40 27 43 29" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M30 40 Q34 44.5 39 40" stroke="#231f20" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-            <!-- Neck -->
             <rect x="29" y="48" width="10" height="6" fill="#f3c89b" stroke="#231f20" stroke-width="1.5"/>
-            <!-- Waving Left Arm (drawn cleanly behind left shoulder curve) -->
             <path d="M19 56 L4 38 L11 33 L25 53" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
-            <!-- Waving Left Hand -->
             <path d="M5 39 C-2 35 -2 28 2 26 C4 25 6 28 7 31 L9 34" fill="#f3c89b" stroke="#231f20" stroke-width="1.5" stroke-linecap="round"/>
             <path d="M5 29 L4 23 M7.5 29 L8.5 22 M10 31 L12 25" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
-            <!-- Groom's Right Arm extending smoothly from right shoulder to hold bride's hand -->
             <path d="M46 56 L58 83 L52 87 L43 65" fill="#fffdf8" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
-            <!-- Shirt Torso with symmetric, rounded shoulders -->
             <path d="M16 61 Q16 52 25 52 L43 52 Q52 52 52 61 L52 92 L16 92 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- Subtle shoulder seam lines for crisp cartoon clarity -->
             <path d="M17 59 Q20 62 21 67" stroke="#231f20" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45"/>
             <path d="M51 59 Q48 62 47 67" stroke="#231f20" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.45"/>
-            <!-- Collar & Pocket -->
             <path d="M27 52 L34 60 L41 52" stroke="#231f20" stroke-width="1.4" fill="none"/>
             <rect x="36" y="64" width="8.5" height="8.5" rx="1" stroke="#231f20" stroke-width="1.2"/>
-            <!-- Veshti / Dhoti with gold border -->
             <path d="M16 90 L52 90 L54 135 L14 135 Z" fill="#fffdf8" stroke="#231f20" stroke-width="1.8"/>
             <line x1="15" y1="128" x2="53" y2="128" stroke="#d99b26" stroke-width="4.5"/>
             <line x1="46" y1="90" x2="47" y2="135" stroke="#d99b26" stroke-width="2.6"/>
             <line x1="15" y1="126" x2="53" y2="126" stroke="#231f20" stroke-width="1"/>
             <line x1="15" y1="130.5" x2="53" y2="130.5" stroke="#231f20" stroke-width="1"/>
-            <!-- Sandals / Feet -->
             <ellipse cx="25" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
             <ellipse cx="43" cy="138" rx="7" ry="3.5" fill="#8b5a2b" stroke="#231f20" stroke-width="1.4"/>
           </g>
 
-          <!-- ===== BRIDE (Right, waving right hand, holding hands with left) ===== -->
+          <!-- ===== BRIDE ===== -->
           <g transform="translate(108, 24)">
-            <!-- Hair & Braid -->
             <path d="M12 31 C11 14 23 8 36 10 C47 12 52 22 48 35 C42 22 20 22 12 31Z" fill="#231f20" stroke="#231f20" stroke-width="1.6"/>
-            <!-- Jasmine flowers (malli poo) -->
             <g fill="#fffdf8" stroke="#231f20" stroke-width="0.9">
               <circle cx="44" cy="24" r="3"/><circle cx="47" cy="29" r="2.8"/><circle cx="46" cy="35" r="2.6"/>
             </g>
-            <!-- Face -->
             <path d="M15 28 C14 40 20 49 30 49 C40 49 44 40 43 28 C38 22 22 22 15 28Z" fill="#f5cca0" stroke="#231f20" stroke-width="1.8"/>
-            <!-- Bindi & Maang Tikka -->
             <circle cx="29" cy="28" r="1.6" fill="#c43c2b"/>
             <circle cx="29" cy="22" r="2.2" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-            <!-- Eyes & Smile -->
             <circle cx="23" cy="33" r="1.7" fill="#231f20"/>
             <circle cx="35" cy="33" r="1.7" fill="#231f20"/>
             <path d="M20 29 Q23 27 26 29" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M32 29 Q35 27 38 29" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
             <path d="M25 40 Q29 44 34 40" stroke="#231f20" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-            <!-- Earrings -->
             <circle cx="13" cy="38" r="2.3" fill="#d99b26" stroke="#231f20" stroke-width="1"/>
             <circle cx="44" cy="38" r="2.3" fill="#d99b26" stroke="#231f20" stroke-width="1"/>
-            <!-- Neck & Necklace -->
             <rect x="25" y="48" width="9" height="6" fill="#f5cca0" stroke="#231f20" stroke-width="1.4"/>
             <path d="M21 53 Q29.5 62 38 53" stroke="#d99b26" stroke-width="2.4" fill="none"/>
             <circle cx="29.5" cy="59" r="2.4" fill="#d99b26" stroke="#231f20" stroke-width="0.9"/>
-            <!-- Saree Blouse & Waving Right Arm -->
             <path d="M13 56 L46 56 L62 36 L55 31 L42 48 L12 56 Z" fill="#c43c2b" stroke="#231f20" stroke-width="1.7" stroke-linejoin="round"/>
-            <!-- Bride's Left Arm extending inward to hold groom's hand -->
             <path d="M14 58 L2 83 L8 87 L19 64" fill="#c43c2b" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
             <line x1="2" y1="81" x2="8" y2="85" stroke="#d99b26" stroke-width="2.2"/>
-            <!-- Waving Right Hand -->
             <path d="M58 34 C65 30 65 24 61 23 C59 22 57 25 56 28" fill="#f5cca0" stroke="#231f20" stroke-width="1.4" stroke-linecap="round"/>
             <path d="M59 26 L61 20 M56.5 26 L56 19.5 M54 28 L52 22.5" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
-            <!-- Bangles on right wrist -->
             <line x1="51" y1="36" x2="57" y2="41" stroke="#d99b26" stroke-width="2.2"/>
-            <!-- Saree Body & Pallu -->
             <path d="M14 55 L46 55 L52 134 L8 134 Z" fill="#c43c2b" stroke="#231f20" stroke-width="1.8"/>
-            <!-- Gold Saree Diagonal Border & Pleats -->
             <path d="M16 55 L47 108 L44 114 L12 60 Z" fill="#d99b26" stroke="#231f20" stroke-width="1.2"/>
             <line x1="9" y1="127" x2="51" y2="127" stroke="#d99b26" stroke-width="4.5"/>
             <line x1="9" y1="124.5" x2="51" y2="124.5" stroke="#231f20" stroke-width="1"/>
@@ -692,7 +664,6 @@
             <line x1="23" y1="90" x2="21" y2="124" stroke="#231f20" stroke-width="1"/>
             <line x1="30" y1="90" x2="30" y2="124" stroke="#231f20" stroke-width="1"/>
             <line x1="37" y1="90" x2="39" y2="124" stroke="#231f20" stroke-width="1"/>
-            <!-- Feet -->
             <ellipse cx="22" cy="136.5" rx="6" ry="2.8" fill="#8b5a2b" stroke="#231f20" stroke-width="1.3"/>
             <ellipse cx="38" cy="136.5" rx="6" ry="2.8" fill="#8b5a2b" stroke="#231f20" stroke-width="1.3"/>
           </g>
@@ -769,12 +740,12 @@
 
       <!-- BOTTOM 75% CONTENT AREA -->
       <div class="content-area-75">
-        <!-- TAB 1: INVITATION -->
+        <!-- TAB 1: INVITATION (Twin Kuthu Vilakku & Matching Hearts) -->
         <section class="tab-panel active" id="tab-invite">
           <div class="panel-header">
             <span style="color:var(--red);">&#9829;</span>
             <div class="section-pill">Wedding Invitation</div>
-            <span style="color:var(--gold);">&#10022;</span>
+            <span style="color:var(--red);">&#9829;</span>
           </div>
 
           <div style="text-align:center;">
@@ -818,7 +789,16 @@
               <rect x="142" y="124" width="36" height="4" fill="#fffdf8" stroke="#231f20" stroke-width="1.3"/>
               <rect x="138" y="128" width="44" height="4" fill="#fffdf8" stroke="#231f20" stroke-width="1.3"/>
 
+              <!-- Left Kuthu Vilakku -->
               <g transform="translate(114, 96)">
+                <ellipse cx="0" cy="40" rx="10" ry="3.2" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
+                <rect x="-2" y="13" width="4" height="27" fill="#d99b26" stroke="#231f20" stroke-width="1.4"/>
+                <ellipse cx="0" cy="11" rx="10.5" ry="3.4" fill="#d99b26" stroke="#231f20" stroke-width="1.4"/>
+                <path d="M0 1 Q3.2 6.5 0 9.5 Q-3.2 6.5 0 1Z" fill="#e86f2c" stroke="#231f20" stroke-width="1"/>
+              </g>
+
+              <!-- Right Kuthu Vilakku -->
+              <g transform="translate(206, 96)">
                 <ellipse cx="0" cy="40" rx="10" ry="3.2" fill="#d99b26" stroke="#231f20" stroke-width="1.5"/>
                 <rect x="-2" y="13" width="4" height="27" fill="#d99b26" stroke="#231f20" stroke-width="1.4"/>
                 <ellipse cx="0" cy="11" rx="10.5" ry="3.4" fill="#d99b26" stroke="#231f20" stroke-width="1.4"/>
@@ -853,12 +833,12 @@
           </div>
         </section>
 
-        <!-- TAB 2: ORDER OF EVENTS -->
+        <!-- TAB 2: ORDER OF EVENTS (Matching Stars) -->
         <section class="tab-panel" id="tab-schedule">
           <div class="panel-header">
             <span style="color:var(--gold);">&#10022;</span>
             <div class="section-pill">Order of Events</div>
-            <span style="color:var(--red);">&#9829;</span>
+            <span style="color:var(--gold);">&#10022;</span>
           </div>
 
           <ul class="timeline">
@@ -948,12 +928,12 @@
           <div class="tiny-doodle-row">&#10022; &#9829; &#10022;</div>
         </section>
 
-        <!-- TAB 3: DETAILED DAKSHINACHITRA MAP (Clickable hyperlink) -->
+        <!-- TAB 3: DETAILED DAKSHINACHITRA MAP (Blue bulbs removed & Matching Stars) -->
         <section class="tab-panel" id="tab-map">
           <div class="panel-header">
             <span style="color:var(--sage);">&#10022;</span>
             <div class="section-pill">Way to the Wedding</div>
-            <span style="color:var(--red);">&#9829;</span>
+            <span style="color:var(--sage);">&#10022;</span>
           </div>
 
           <div class="map-wrap">
@@ -985,9 +965,6 @@
                 <rect x="122" y="106" width="22" height="22" fill="#d1735a" stroke="#231f20" stroke-width="1.2"/>
                 <path d="M138 175 A14 14 0 0 1 166 175" fill="#d6c5ab" stroke="#231f20" stroke-width="1.2"/>
                 <text x="141" y="50" text-anchor="middle" font-size="7.2" font-weight="700" fill="#231f20">TAMIL NADU</text>
-
-                <ellipse cx="96" cy="146" rx="18" ry="38" fill="#b8dce8" stroke="#231f20" stroke-width="1.4"/>
-                <ellipse cx="96" cy="108" rx="10" ry="8" fill="#c9e6f0" stroke="#231f20" stroke-width="1.2"/>
 
                 <path d="M26 68 L84 68 L84 242 L26 242 Z" fill="#e6efe2" stroke="#587850" stroke-width="1.3" stroke-dasharray="4 3"/>
                 <rect x="34" y="198" width="26" height="18" fill="#587850" stroke="#231f20" stroke-width="1.2"/>
@@ -1026,15 +1003,15 @@
           </div>
         </section>
 
-        <!-- TAB 4: GUEST INFO -->
+        <!-- TAB 4: GUEST INFO (Extra Spacing Between Segments & Matching Hearts) -->
         <section class="tab-panel" id="tab-details">
           <div class="panel-header">
             <span style="color:var(--red);">&#9829;</span>
             <div class="section-pill">Important Details</div>
-            <span style="color:var(--gold);">&#10022;</span>
+            <span style="color:var(--red);">&#9829;</span>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+          <div style="display:flex; flex-direction:column; gap:18px; flex:1; justify-content:center; padding: 4px 0;">
             <div class="info-box">
               <h4>Good to Know</h4>
               <ul>
@@ -1060,18 +1037,20 @@
           <div class="tiny-doodle-row">&#9829; &#10022; &#9829;</div>
         </section>
 
-        <!-- TAB 5: RSVP -->
+        <!-- TAB 5: RSVP (Streamlined 2-segment balanced layout & Matching Stars) -->
         <section class="tab-panel" id="tab-rsvp">
           <div class="panel-header">
             <span style="color:var(--gold);">&#10022;</span>
             <div class="section-pill">RSVP by Jan 4th, 2027</div>
-            <span style="color:var(--red);">&#9829;</span>
+            <span style="color:var(--gold);">&#10022;</span>
           </div>
 
-          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px;">
-            <div class="info-box" style="width:100%;">
-              <h4>Confirm Your Presence</h4>
-              <p>Please let us know if you'll be joining us for breakfast, the wedding ceremony, and Kalyana Virundhu at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra</a></strong>.</p>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; text-align:center; padding: 12px 4px;">
+            <div class="info-box" style="width:100%; padding:16px 14px;">
+              <h4 style="margin-bottom:6px;">Confirm Your Presence</h4>
+              <p style="font-size:0.86rem; line-height:1.58;">
+                Please let us know if you'll be joining us for breakfast, the wedding ceremony, and Kalyana Virundhu at <strong>Kerala Mandapam, <a href="https://maps.app.goo.gl/HeuKv89mQTeaDW7a9" target="_blank" rel="noopener noreferrer" class="map-link">DakshinaChitra</a></strong>.
+              </p>
             </div>
 
             <a
@@ -1079,30 +1058,22 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn"
-              style="width:100%; padding:12px 16px; font-size:0.9rem;"
+              style="width:100%; max-width:260px; padding:13px 18px; font-size:0.9rem;"
             >
               Open RSVP Form &#8599;
             </a>
-
-            <div class="info-box" style="width:100%;">
-              <h4>Need Help?</h4>
-              <p>
-                Akil: <a href="tel:+919789841659" style="color:var(--ink); font-weight:700;">+91 97898 41659</a><br>
-                Darshini: <a href="tel:+919003272086" style="color:var(--ink); font-weight:700;">+91 90032 72086</a>
-              </p>
-            </div>
           </div>
 
           <div class="tiny-doodle-row">&#10022; &#9829; &#10022;</div>
         </section>
 
-        <!-- TAB 6: FINAL INVITATION PAGE -->
+        <!-- TAB 6: FINAL INVITATION PAGE (Replay button removed & Matching Hearts) -->
         <section class="tab-panel" id="tab-final">
           <div class="final-card">
             <div class="panel-header">
               <span style="color:var(--red);">&#9829;</span>
               <div class="section-pill">See You There!</div>
-              <span style="color:var(--gold);">&#10022;</span>
+              <span style="color:var(--red);">&#9829;</span>
             </div>
 
             <div class="final-tamil">அன்புடன் அழைக்கிறோம்!</div>
@@ -1120,7 +1091,6 @@
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
               <a href="https://docs.google.com/forms/d/1kCZrkFs6dsISpDMTDRu1b_hHma66-EQIHcTPSbDF-Fs/edit" target="_blank" rel="noopener noreferrer" class="btn">RSVP Form</a>
-              <button type="button" class="reopen-link" id="reopenCoverBtn">Replay Book Cover</button>
             </div>
           </div>
         </section>
@@ -1132,9 +1102,6 @@
     const bookCover = document.getElementById('bookCover');
     document.getElementById('openInviteBtn').addEventListener('click', () => {
       bookCover.classList.add('is-open');
-    });
-    document.getElementById('reopenCoverBtn').addEventListener('click', () => {
-      bookCover.classList.remove('is-open');
     });
     document.getElementById('homeBtn').addEventListener('click', () => {
       bookCover.classList.remove('is-open');
