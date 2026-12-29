@@ -567,6 +567,34 @@
       opacity: 0.75;
     }
 
+    .music-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      z-index: 150;
+      transition: transform 0.1s ease;
+    }
+    .music-btn.is-playing {
+      background: var(--red);
+      color: #fff;
+    }
+    .music-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
     .content-area-75::-webkit-scrollbar { width: 4px; }
     .content-area-75::-webkit-scrollbar-thumb { background: rgba(35,31,32,0.25); border-radius: 4px; }
   </style>
@@ -1123,6 +1151,11 @@
         </section>
       </div>
     </div>
+
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music" title="Toggle music">&#9835;</button>
   </main>
 
   <script>
@@ -1186,6 +1219,33 @@
 
     document.querySelectorAll('.js-cal-download').forEach(el => {
       el.addEventListener('click', downloadCalendarInvite);
+    });
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    function updateMusicIcon() {
+      if (!bgMusic.paused) {
+        musicBtn.classList.add('is-playing');
+        musicBtn.innerHTML = '&#9835;';
+      } else {
+        musicBtn.classList.remove('is-playing');
+        musicBtn.innerHTML = '&#128263;';
+      }
+    }
+
+    document.getElementById('openInviteBtn').addEventListener('click', () => {
+      bgMusic.volume = 0.6;
+      bgMusic.play().then(updateMusicIcon).catch(() => {});
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicIcon).catch(() => {});
+      } else {
+        bgMusic.pause();
+        updateMusicIcon();
+      }
     });
   </script>
 </body>
